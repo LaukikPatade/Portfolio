@@ -1,84 +1,178 @@
-// DOM Elements
+// Mobile Navigation Toggle
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
+
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+}
+
+// Close menu when a link is clicked
 const navLinks = document.querySelectorAll('.nav-link');
-const contactForm = document.querySelector('.contact-form');
-const scrollIndicator = document.querySelector('.scroll-indicator');
-
-// Mobile Navigation Toggle
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
-
-// Close mobile menu when clicking on a link
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
         navMenu.classList.remove('active');
     });
 });
 
-// Smooth scrolling for navigation links
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
-        
-        if (targetSection) {
-            const offsetTop = targetSection.offsetTop - 70; // Account for fixed navbar
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
+// Smooth scroll for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
+            e.preventDefault();
+            document.querySelector(href).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
             });
         }
     });
 });
 
-// Navbar background change on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = 'none';
-    }
-});
-
-// Active navigation link highlighting
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-        }
+// Scroll indicator interaction
+const scrollIndicator = document.querySelector('.scroll-indicator');
+if (scrollIndicator) {
+    scrollIndicator.addEventListener('click', () => {
+        document.querySelector('#about').scrollIntoView({ behavior: 'smooth' });
     });
-    
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
+}
 
-// Scroll indicator visibility
+// Hide scroll indicator on scroll
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
+    if (scrollIndicator && window.scrollY > 100) {
         scrollIndicator.style.opacity = '0';
-    } else {
+        scrollIndicator.style.pointerEvents = 'none';
+    } else if (scrollIndicator) {
         scrollIndicator.style.opacity = '1';
+        scrollIndicator.style.pointerEvents = 'auto';
     }
 });
 
-// Intersection Observer for animations
+// Interactive Grid Cloth Warp Effect
+let mouseX = 0;
+let mouseY = 0;
+let targetMouseX = 0;
+let targetMouseY = 0;
+let isMouseActive = false;
+
+// Cloth-like warp function - simulates grid being pulled down by cursor
+function calculateClothWarp(cursorX, cursorY, gridX, gridY, gridSize = 50) {
+    // Calculate distance from cursor to this grid point
+    const dx = gridX - cursorX;
+    const dy = gridY - cursorY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    
+    // Warp radius - how far the effect extends
+    const warpRadius = 300;
+    
+    if (distance > warpRadius) {
+        return { offsetX: 0, offsetY: 0 };
+    }
+    
+    // Cloth physics: the closer to cursor, the more it dips
+    // Use inverse square law for natural cloth-like behavior
+    const normalizedDist = distance / warpRadius;
+    const dipStrength = Math.pow(1 - normalizedDist, 2); // Quadratic falloff for cloth-like feel
+    
+    // Maximum dip amount (how deep the cloth goes)
+    const maxDip = 40;
+    
+    // Calculate direction vector from grid point to cursor
+    const angle = Math.atan2(dy, dx);
+    
+    // The grid is pulled TOWARD the cursor (like cloth being pulled down)
+    const offsetX = Math.cos(angle) * maxDip * dipStrength;
+    const offsetY = Math.sin(angle) * maxDip * dipStrength;
+    
+    return { offsetX, offsetY };
+}
+
+// Smooth animation using requestAnimationFrame
+function animateGrid() {
+    // Ease towards target position
+    mouseX += (targetMouseX - mouseX) * 0.2;
+    mouseY += (targetMouseY - mouseY) * 0.2;
+    
+    if (isMouseActive && mouseX > 0 && mouseY > 0) {
+        // Calculate warp for the entire viewport
+        // We'll apply different offsets to different parts of the grid
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        
+        // Calculate warp at different points to create the cloth effect
+        // Top-left corner
+        const topLeft = calculateClothWarp(mouseX, mouseY, 0, 0);
+        // Top-right corner
+        const topRight = calculateClothWarp(mouseX, mouseY, viewportWidth, 0);
+        // Bottom-left corner
+        const bottomLeft = calculateClothWarp(mouseX, mouseY, 0, viewportHeight);
+        // Bottom-right corner
+        const bottomRight = calculateClothWarp(mouseX, mouseY, viewportWidth, viewportHeight);
+        
+        // Average the warps to create smooth cloth-like deformation
+        const avgOffsetX = (topLeft.offsetX + topRight.offsetX + bottomLeft.offsetX + bottomRight.offsetX) / 4;
+        const avgOffsetY = (topLeft.offsetY + topRight.offsetY + bottomLeft.offsetY + bottomRight.offsetY) / 4;
+        
+        // Apply stronger warp closer to cursor
+        const distFromCursor = Math.sqrt(
+            Math.pow(viewportWidth / 2 - mouseX, 2) + 
+            Math.pow(viewportHeight / 2 - mouseY, 2)
+        );
+        const maxDist = Math.sqrt(viewportWidth * viewportWidth + viewportHeight * viewportHeight) / 2;
+        const cursorInfluence = 1 - (distFromCursor / maxDist);
+        
+        // Calculate final offsets with cursor influence
+        const finalOffsetX = avgOffsetX * (1 + cursorInfluence * 0.5);
+        const finalOffsetY = avgOffsetY * (1 + cursorInfluence * 0.5);
+        
+        // Apply warp to grid layers (different speeds for depth)
+        const layer1OffsetX = finalOffsetX * 1.3;
+        const layer1OffsetY = finalOffsetY * 1.3;
+        const layer2OffsetX = finalOffsetX * 0.9;
+        const layer2OffsetY = finalOffsetY * 0.9;
+        
+        document.body.style.backgroundPosition = 
+            `${layer1OffsetX}px ${layer1OffsetY}px, ${layer2OffsetX}px ${layer2OffsetY}px, 0 0`;
+        
+        // Keep grid background without glow effect
+        document.body.style.background = `
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            var(--bg-dark)
+        `;
+        document.body.style.backgroundSize = `50px 50px, 50px 50px, 100% 100%`;
+    } else {
+        // Smoothly return to normal
+        mouseX += (window.innerWidth / 2 - mouseX) * 0.1;
+        mouseY += (window.innerHeight / 2 - mouseY) * 0.1;
+        document.body.style.backgroundPosition = `0 0, 0 0, 0 0`;
+        document.body.style.background = `
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            var(--bg-dark)
+        `;
+        document.body.style.backgroundSize = `50px 50px, 50px 50px, 100% 100%`;
+    }
+    
+    requestAnimationFrame(animateGrid);
+}
+
+// Start animation loop
+animateGrid();
+
+document.addEventListener('mousemove', (e) => {
+    targetMouseX = e.clientX;
+    targetMouseY = e.clientY;
+    isMouseActive = true;
+});
+
+// Reset on mouse leave
+document.addEventListener('mouseleave', () => {
+    isMouseActive = false;
+});
+
+// Intersection Observer for fade-in animations with stagger
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -87,136 +181,42 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
         }
     });
 }, observerOptions);
 
-// Observe elements for animation
-const animateElements = document.querySelectorAll('.project-card, .skill-category, .stat, .about-text, .about-image');
-animateElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
+// Observe cards and add animations
+document.querySelectorAll('.service-card, .project-card').forEach((card, index) => {
+    card.classList.add('animate-on-scroll', `stagger-${(index % 6) + 1}`);
+    observer.observe(card);
 });
 
-// Contact form handling
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    // Get form data
-    const formData = new FormData(contactForm);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const subject = formData.get('subject');
-    const message = formData.get('message');
-    
-    // Basic validation
-    if (!name || !email || !subject || !message) {
-        showNotification('Please fill in all fields', 'error');
-        return;
-    }
-    
-    if (!isValidEmail(email)) {
-        showNotification('Please enter a valid email address', 'error');
-        return;
-    }
-    
-    // Simulate form submission
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Sending...';
-    submitBtn.disabled = true;
-    
-    // Simulate API call
-    setTimeout(() => {
-        showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
-        contactForm.reset();
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-    }, 2000);
-});
-
-// Email validation function
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-// Notification system
-function showNotification(message, type = 'info') {
-    // Remove existing notifications
-    const existingNotification = document.querySelector('.notification');
-    if (existingNotification) {
-        existingNotification.remove();
-    }
-    
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <span class="notification-message">${message}</span>
-            <button class="notification-close">&times;</button>
-        </div>
-    `;
-    
-    // Add styles
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
-        color: white;
-        padding: 1rem 1.5rem;
-        border-radius: 10px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        z-index: 10000;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        max-width: 400px;
-    `;
-    
-    // Add to DOM
-    document.body.appendChild(notification);
-    
-    // Animate in
-    setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-    }, 100);
-    
-    // Auto remove after 5 seconds
-    setTimeout(() => {
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => {
-            if (notification.parentNode) {
-                notification.remove();
-            }
-        }, 300);
-    }, 5000);
-    
-    // Close button functionality
-    const closeBtn = notification.querySelector('.notification-close');
-    closeBtn.addEventListener('click', () => {
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => {
-            if (notification.parentNode) {
-                notification.remove();
-            }
-        }, 300);
+// Animate section headers on scroll
+const sectionHeaders = document.querySelectorAll('.section-header');
+const headerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            headerObserver.unobserve(entry.target);
+        }
     });
-}
+}, { threshold: 0.3 });
 
-// Typing animation for hero title
-function typeWriter(element, text, speed = 100) {
+sectionHeaders.forEach(header => {
+    header.style.opacity = '0';
+    headerObserver.observe(header);
+});
+
+// Typing animation for hero description
+function typeText(element, text, speed = 30) {
     let i = 0;
-    element.innerHTML = '';
+    element.textContent = '';
     
     function type() {
         if (i < text.length) {
-            element.innerHTML += text.charAt(i);
+            element.textContent += text.charAt(i);
             i++;
             setTimeout(type, speed);
         }
@@ -225,163 +225,14 @@ function typeWriter(element, text, speed = 100) {
     type();
 }
 
-// Initialize typing animation when page loads
-window.addEventListener('load', () => {
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        const originalText = heroTitle.innerHTML;
-        // Only run typing animation on first load
-        if (!sessionStorage.getItem('typingAnimationCompleted')) {
-            typeWriter(heroTitle, originalText, 50);
-            sessionStorage.setItem('typingAnimationCompleted', 'true');
-        }
+// Start typing animation when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    const heroDescription = document.querySelector('.hero-description');
+    if (heroDescription) {
+        const text = 'Crafting intelligent solutions through machine learning,\nfull-stack development, and innovative research.';
+        // Start typing after a short delay to let other animations begin
+        setTimeout(() => {
+            typeText(heroDescription, text, 30);
+        }, 1500);
     }
 });
-
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        const rate = scrolled * -0.5;
-        hero.style.transform = `translateY(${rate}px)`;
-    }
-});
-
-// Skill items animation on hover
-const skillItems = document.querySelectorAll('.skill-item');
-skillItems.forEach(item => {
-    item.addEventListener('mouseenter', () => {
-        item.style.transform = 'translateY(-3px) scale(1.05)';
-    });
-    
-    item.addEventListener('mouseleave', () => {
-        item.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Project cards 3D tilt effect
-const projectCards = document.querySelectorAll('.project-card');
-projectCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
-    });
-});
-
-// Smooth reveal animation for sections
-const revealElements = document.querySelectorAll('.section-title, .hero-subtitle, .hero-description');
-revealElements.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-});
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, { threshold: 0.1 });
-
-revealElements.forEach(el => {
-    revealObserver.observe(el);
-});
-
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
-
-// Add CSS for loading animation
-const style = document.createElement('style');
-style.textContent = `
-    body {
-        opacity: 0;
-        transition: opacity 0.5s ease;
-    }
-    
-    body.loaded {
-        opacity: 1;
-    }
-    
-    .nav-link.active {
-        color: #2563eb;
-    }
-    
-    .nav-link.active::after {
-        width: 100%;
-    }
-    
-    .notification-content {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-    }
-    
-    .notification-close {
-        background: none;
-        border: none;
-        color: white;
-        font-size: 1.5rem;
-        cursor: pointer;
-        padding: 0;
-        line-height: 1;
-    }
-    
-    .notification-close:hover {
-        opacity: 0.8;
-    }
-`;
-document.head.appendChild(style);
-
-// Console welcome message
-console.log(`
-🚀 Portfolio Website Loaded Successfully!
-
-Built with:
-- HTML5 & CSS3
-- Vanilla JavaScript
-- Responsive Design
-- Modern Animations
-- Accessibility Features
-
-Feel free to customize the content and styling!
-`);
-
-// Performance optimization: Lazy load images when implemented
-function lazyLoadImages() {
-    const images = document.querySelectorAll('img[data-src]');
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.classList.remove('lazy');
-                imageObserver.unobserve(img);
-            }
-        });
-    });
-    
-    images.forEach(img => imageObserver.observe(img));
-}
-
-// Initialize lazy loading
-lazyLoadImages();
-
