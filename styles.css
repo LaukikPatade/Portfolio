@@ -313,8 +313,8 @@ section:last-child {
     text-transform: uppercase;
 }
 
-/* ===== SERVICES SECTION ===== */
-.services {
+/* ===== SKILLS SECTION ===== */
+.skills {
     background: transparent;
 }
 
@@ -404,6 +404,8 @@ section:last-child {
 }
 
 .project-card {
+    color: var(--text-light);
+    text-decoration: none;
     padding: 2rem;
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -417,6 +419,7 @@ section:last-child {
     border-color: var(--accent);
     background: rgba(255, 255, 255, 0.05);
     transform: translateY(-5px);
+    color: var(--accent);
 }
 
 .project-header {

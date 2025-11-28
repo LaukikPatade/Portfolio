@@ -77,7 +77,7 @@ function calculateClothWarp(cursorX, cursorY, gridX, gridY, gridSize = 50) {
     
     // Maximum dip amount (how deep the cloth goes)
     const maxDip = 40;
-    
+        
     // Calculate direction vector from grid point to cursor
     const angle = Math.atan2(dy, dx);
     
@@ -165,12 +165,12 @@ document.addEventListener('mousemove', (e) => {
     targetMouseX = e.clientX;
     targetMouseY = e.clientY;
     isMouseActive = true;
-});
-
-// Reset on mouse leave
+    });
+    
+    // Reset on mouse leave
 document.addEventListener('mouseleave', () => {
     isMouseActive = false;
-});
+    });
 
 // Intersection Observer for fade-in animations with stagger
 const observerOptions = {
