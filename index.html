@@ -3,248 +3,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laukik Patade - ML Developer & Full Stack Developer</title>
+    <title>LP Cruiser — Laukik Patade</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">LP</div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <canvas id="starfield"></canvas>
+    <div class="scanlines"></div>
+    <div id="warp-flash"></div>
+
+    <div id="cockpit">
+        <!-- Top frame bar -->
+        <div class="frame-top">
+            <div class="frame-top-left">
+                <span class="indicator blink-slow"></span>
+                <span class="sys-label">NAV SYS</span>
+                <span class="indicator green"></span>
+                <span class="sys-label">ONLINE</span>
+            </div>
+            <div class="frame-top-center">LP CRUISER</div>
+            <div class="frame-top-right">
+                <span class="sys-label">HULL</span>
+                <span class="indicator green"></span>
+                <span class="sys-label">SHIELDS</span>
+                <span class="indicator green"></span>
             </div>
         </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="text-white">LAUKIK</span><br><span class="text-grey">PATADE</span>
-            </h1>
-            <p class="hero-subtitle">ML Developer X Full Stack Developer</p>
-            <p class="hero-description"></p>
-        </div>
-        <div class="scroll-indicator">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M10 15L5 10M10 15L15 10M10 15V5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2><span class="text-white">ABOUT</span> <span class="text-grey">ME</span></h2>
-                <div class="header-line"></div>
+        <!-- Left frame panel -->
+        <div class="frame-left">
+            <div class="frame-gauge">
+                <div class="gauge-label">PWR</div>
+                <div class="gauge-bar"><div class="gauge-fill" data-level="92"></div></div>
             </div>
-            
-            <div class="about-grid">
-                <div class="about-image">
-                    <img src="assets/image copy.png" alt="Laukik Patade">
+            <div class="frame-gauge">
+                <div class="gauge-label">FUL</div>
+                <div class="gauge-bar"><div class="gauge-fill" data-level="78"></div></div>
+            </div>
+            <div class="frame-gauge">
+                <div class="gauge-label">SHD</div>
+                <div class="gauge-bar"><div class="gauge-fill" data-level="100"></div></div>
+            </div>
+            <div class="frame-deco-lines">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- Right frame panel -->
+        <div class="frame-right">
+            <div class="frame-gauge">
+                <div class="gauge-label">O2</div>
+                <div class="gauge-bar"><div class="gauge-fill" data-level="97"></div></div>
+            </div>
+            <div class="frame-gauge">
+                <div class="gauge-label">TMP</div>
+                <div class="gauge-bar"><div class="gauge-fill" data-level="34"></div></div>
+            </div>
+            <div class="frame-gauge">
+                <div class="gauge-label">COM</div>
+                <div class="gauge-bar"><div class="gauge-fill" data-level="85"></div></div>
+            </div>
+            <div class="frame-deco-lines">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- Windshield / main content area -->
+        <div class="windshield">
+            <!-- Intro screen -->
+            <div id="intro-screen" class="screen active">
+                <div class="intro-text" id="intro-text"></div>
+                <div class="nav-buttons" id="nav-buttons">
+                    <button class="cockpit-btn" data-target="projects">
+                        <span class="btn-icon"><i class="fas fa-rocket"></i></span>
+                        <span class="btn-label">PROJECTS</span>
+                        <span class="btn-sub">Mission logs</span>
+                    </button>
+                    <button class="cockpit-btn" data-target="experience">
+                        <span class="btn-icon"><i class="fas fa-satellite"></i></span>
+                        <span class="btn-label">EXPERIENCE</span>
+                        <span class="btn-sub">Flight history</span>
+                    </button>
+                    <button class="cockpit-btn" data-target="contact">
+                        <span class="btn-icon"><i class="fas fa-broadcast-tower"></i></span>
+                        <span class="btn-label">CONTACT</span>
+                        <span class="btn-sub">Open comms</span>
+                    </button>
                 </div>
-                <div class="about-content">
-                    <p>
-                        I'm Laukik, a CS master's student at UMass Amherst who loves working where ML, systems, and intelligent tooling overlap.
-                    </p>
-                    <p>
-                        I've built analytics automation at JP Morgan Chase, shipped scrappy startup products, and led research at IIT Bombay; each stop sharpened a different part of my engineering brain.
-                    </p>
-                    <p>
-                        Today I'm pivoting deeper into machine learning, looking for teams that want someone who loves new tech, complex infrastructure, and shipping thoughtful, usable intelligence.
-                    </p>
-                    
-                    <div class="stats">
-                        <div class="stat">
-                            <h3>2+</h3>
-                            <p>Years Research</p>
+            </div>
+
+            <!-- Projects screen -->
+            <div id="projects-screen" class="screen">
+                <div class="screen-header">
+                    <button class="back-btn" data-target="intro"><i class="fas fa-chevron-left"></i> BACK</button>
+                    <h2>MISSION LOGS</h2>
+                </div>
+                <div class="screen-body">
+                    <a class="mission-card" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener noreferrer">
+                        <div class="mission-header">
+                            <h3>DISTRIBUTED KV STORE</h3>
+                            <span class="mission-year">2025</span>
                         </div>
-                        <div class="stat">
-                            <h3>5+</h3>
-                            <p>Prod Launches</p>
+                        <p>Designed a Dynamo-inspired database with consistent hashing, replication (RF=2), and client-tunable ONE/QUORUM/ALL consistency.</p>
+                        <div class="mission-tech">
+                            <span>Java</span><span>Sockets</span><span>Consistency</span>
                         </div>
-                        <div class="stat">
-                            <h3>2</h3>
-                            <p>Patents/Pubs</p>
+                    </a>
+                    <a class="mission-card" href="https://github.com/kernelism/yes-reply" target="_blank" rel="noopener noreferrer">
+                        <div class="mission-header">
+                            <h3>YESREPLY EMAIL PLATFORM</h3>
+                            <span class="mission-year">2024</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2><span class="text-white">CORE</span> <span class="text-grey">SKILLS</span></h2>
-                <div class="header-line"></div>
-            </div>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3><span class="text-white">LANGUAGES</span> <span class="text-grey">& SYSTEMS</span></h3>
-                    <p>Product-grade code in Python, Java, C#, and TypeScript with deep experience in distributed systems patterns.</p>
-                    <ul class="service-tags">
-                        <li>Python</li>
-                        <li>Java</li>
-                        <li>C#</li>
-                        <li>SQL</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3><span class="text-white">ML</span> <span class="text-grey">TOOLKIT</span></h3>
-                    <p>Production ML workflows spanning PyTorch, TensorFlow, Scikit-learn, geostatistics, and reinforcement learning.</p>
-                    <ul class="service-tags">
-                        <li>PyTorch</li>
-                        <li>TensorFlow</li>
-                        <li>Scikit-learn</li>
-                        <li>Pandas</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <h3><span class="text-white">FRAMEWORKS</span> <span class="text-grey">& UI</span></h3>
-                    <p>Shipping full-stack experiences with React, React Native, FastAPI, .NET, and Avalonia UI.</p>
-                    <ul class="service-tags">
-                        <li>React</li>
-                        <li>FastAPI</li>
-                        <li>.NET</li>
-                        <li>Avalonia</li>
-                    </ul>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3><span class="text-white">CLOUD</span> <span class="text-grey">& TOOLING</span></h3>
-                    <p>Cloud-native delivery across AWS, Docker, Stripe, Tableau, Alteryx, and GitHub workflows.</p>
-                    <ul class="service-tags">
-                        <li>AWS</li>
-                        <li>Docker</li>
-                        <li>Stripe</li>
-                        <li>Tableau</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2><span class="text-white">FEATURED</span> <span class="text-grey">PROJECTS</span></h2>
-                <div class="header-line"></div>
-            </div>
-            
-            <div class="projects-grid">
-                <a class="project-card" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener noreferrer">
-                    <div class="project-header">
-                        <h3><span class="text-white">DISTRIBUTED</span> <span class="text-grey">KV STORE</span></h3>
-                        <span class="project-year">2025</span>
-                    </div>
-                    <p>Designed a Dynamo-inspired database with consistent hashing, replication (RF=2), and client-tunable ONE/QUORUM/ALL consistency.</p>
-                    <div class="project-tech">
-                        <span>Java</span>
-                        <span>Sockets</span>
-                        <span>Consistency</span>
-                    </div>
-                </a>
-
-                <a class="project-card" href="https://github.com/kernelism/yes-reply" target="_blank" rel="noopener noreferrer">
-                    <div class="project-header">
-                        <h3><span class="text-white">YESREPLY</span> <span class="text-grey">EMAIL PLATFORM</span></h3>
-                        <span class="project-year">2024</span>
-                    </div>
-                    <p>Built a monetized communication product combining Stripe billing, AWS SES, FastAPI, and USDC smart contracts for pay-to-reach inboxes.</p>
-                    <div class="project-tech">
-                        <span>React</span>
-                        <span>FastAPI</span>
-                        <span>Stripe</span>
-                    </div>
-                </a>
-
-                <a class="project-card" href="https://github.com/LaukikPatade/Telemetry-Viewer" target="_blank" rel="noopener noreferrer">
-                    <div class="project-header">
-                        <h3><span class="text-white">TELEMETRY</span> <span class="text-grey">DASHBOARD</span></h3>
-                        <span class="project-year">2025</span>
-                    </div>
-                    <p>Delivered a cross-platform real-time telemetry viewer ingesting 1000+ samples/sec with UART/UDP pipelines and MVVM concurrency.</p>
-                    <div class="project-tech">
-                        <span>C#</span>
-                        <span>Avalonia</span>
-                        <span>LiveCharts</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="contact-content">
-                <h2><span class="text-white">LET'S</span> <span class="text-grey">WORK TOGETHER</span></h2>
-                <p>I'm always interested in hearing about new projects and opportunities.</p>
-                
-                <div class="contact-info">
-                    <a href="mailto:laukikpatade@email.com" class="contact-link">
-                        <span>Email</span>
-                        <i class="fas fa-arrow-right"></i>
+                        <p>Built a monetized communication product combining Stripe billing, AWS SES, FastAPI, and USDC smart contracts for pay-to-reach inboxes.</p>
+                        <div class="mission-tech">
+                            <span>React</span><span>FastAPI</span><span>Stripe</span>
+                        </div>
                     </a>
-                    <a href="https://linkedin.com/in/laukikpatade" target="_blank" class="contact-link">
-                        <span>LinkedIn</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="https://github.com/laukikpatade" target="_blank" class="contact-link">
-                        <span>GitHub</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#" class="contact-link">
-                        <span>Download Resume</span>
-                        <i class="fas fa-arrow-right"></i>
+                    <a class="mission-card" href="https://github.com/LaukikPatade/Telemetry-Viewer" target="_blank" rel="noopener noreferrer">
+                        <div class="mission-header">
+                            <h3>TELEMETRY DASHBOARD</h3>
+                            <span class="mission-year">2025</span>
+                        </div>
+                        <p>Delivered a cross-platform real-time telemetry viewer ingesting 1000+ samples/sec with UART/UDP pipelines and MVVM concurrency.</p>
+                        <div class="mission-tech">
+                            <span>C#</span><span>Avalonia</span><span>LiveCharts</span>
+                        </div>
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024 Laukik Patade. All rights reserved.</p>
-                <p>Crafted with passion and code</p>
+            <!-- Experience screen -->
+            <div id="experience-screen" class="screen">
+                <div class="screen-header">
+                    <button class="back-btn" data-target="intro"><i class="fas fa-chevron-left"></i> BACK</button>
+                    <h2>FLIGHT HISTORY</h2>
+                </div>
+                <div class="screen-body">
+                    <div class="exp-card">
+                        <div class="exp-timeline-dot"></div>
+                        <div class="exp-header">
+                            <div>
+                                <h3>Project Research Assistant</h3>
+                                <p class="exp-org">Indian Institute of Technology, Bombay</p>
+                            </div>
+                            <span class="exp-date">Sep 2024 — Jul 2025</span>
+                        </div>
+                        <ul class="exp-details">
+                            <li>Built a mineral-intelligence pipeline analyzing 1M+ datapoints using ML and geostatistical methods, improving detection accuracy by 17%.</li>
+                            <li>Developed an interactive analytics platform supporting raster and point-cloud data for visualization and expert insight extraction.</li>
+                            <li>Engineered a fault-tolerant telemetry system with infinite persistence, monitoring 10+ IoT sensors with &lt;200ms latency.</li>
+                        </ul>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-timeline-dot"></div>
+                        <div class="exp-header">
+                            <div>
+                                <h3>Solutions Analyst Intern</h3>
+                                <p class="exp-org">JP Morgan Chase</p>
+                            </div>
+                            <span class="exp-date">Jan 2024 — Jun 2024</span>
+                        </div>
+                        <ul class="exp-details">
+                            <li>Automated credit-risk reporting using Alteryx + Python + Tableau, improving workflow efficiency by 30%.</li>
+                            <li>Built a market-risk analytics dashboard for bond/ticker trends, accelerating decision-making by 25%.</li>
+                            <li>Developed a Python automation suite for JIRA/Bitbucket/Confluence, reducing onboarding effort by 40%.</li>
+                        </ul>
+                    </div>
+                    <div class="exp-card">
+                        <div class="exp-timeline-dot"></div>
+                        <div class="exp-header">
+                            <div>
+                                <h3>Full Stack Developer Intern</h3>
+                                <p class="exp-org">Globalshala Pvt Ltd</p>
+                            </div>
+                            <span class="exp-date">Sep 2022 — Oct 2022</span>
+                        </div>
+                        <ul class="exp-details">
+                            <li>Launched partner pages for 5+ universities, increasing engagement by 20%.</li>
+                            <li>Developed TypeScript REST APIs and integrated Angular + ForgeRock authentication for 5K+ DAUs.</li>
+                            <li>Contributed to a production-grade web platform ensuring high availability and responsive UI.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact screen -->
+            <div id="contact-screen" class="screen">
+                <div class="screen-header">
+                    <button class="back-btn" data-target="intro"><i class="fas fa-chevron-left"></i> BACK</button>
+                    <h2>OPEN COMMS</h2>
+                </div>
+                <div class="screen-body contact-body">
+                    <p class="comms-subtitle">Transmission channels available. Pick your frequency.</p>
+                    <div class="comms-grid">
+                        <a href="mailto:lpatade@umass.edu" class="comm-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/laukik-patade-283982214/" target="_blank" class="comm-link">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/LaukikPatade" target="_blank" class="comm-link">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="comm-link">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Resume</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-    </footer>
+
+        <!-- Bottom dashboard -->
+        <div class="frame-bottom">
+            <div class="dash-section">
+                <span class="dash-label">COORD</span>
+                <span class="dash-value" id="dash-coord">42.3770 N, 72.5199 W</span>
+            </div>
+            <div class="dash-section">
+                <span class="dash-label">SPEED</span>
+                <span class="dash-value" id="dash-speed">0.87c</span>
+            </div>
+            <div class="dash-section">
+                <span class="dash-label">SECTOR</span>
+                <span class="dash-value" id="dash-sector">UMASS-α</span>
+            </div>
+            <div class="dash-section">
+                <span class="dash-label">STATUS</span>
+                <span class="dash-value status-ok" id="dash-status">ALL SYSTEMS NOMINAL</span>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
