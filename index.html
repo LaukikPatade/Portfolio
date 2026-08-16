@@ -2,244 +2,221 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LP Cruiser — Laukik Patade</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laukik Patade — Systems, data, engineering.</title>
+    <meta name="description" content="Laukik Patade — MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <canvas id="starfield"></canvas>
-    <div class="scanlines"></div>
-    <div id="warp-flash"></div>
+    <div class="page">
+        <div class="grid-layer" aria-hidden="true"></div>
 
-    <div id="cockpit">
-        <!-- Top frame bar -->
-        <div class="frame-top">
-            <div class="frame-top-left">
-                <span class="indicator blink-slow"></span>
-                <span class="sys-label">NAV SYS</span>
-                <span class="indicator green"></span>
-                <span class="sys-label">ONLINE</span>
-            </div>
-            <div class="frame-top-center">LP CRUISER</div>
-            <div class="frame-top-right">
-                <span class="sys-label">HULL</span>
-                <span class="indicator green"></span>
-                <span class="sys-label">SHIELDS</span>
-                <span class="indicator green"></span>
-            </div>
-        </div>
+        <!-- ===== Nav ===== -->
+        <header class="nav">
+            <span class="nav-name">Laukik Patade</span>
+            <nav class="nav-links" aria-label="Sections">
+                <a href="#l-exp">Experience</a>
+                <a href="#l-prj">Projects</a>
+                <a href="#l-res">Research</a>
+                <a href="#l-con">Contact</a>
+            </nav>
+            <span class="nav-place">Amherst, MA</span>
+        </header>
 
-        <!-- Left frame panel -->
-        <div class="frame-left">
-            <div class="frame-gauge">
-                <div class="gauge-label">PWR</div>
-                <div class="gauge-bar"><div class="gauge-fill" data-level="92"></div></div>
-            </div>
-            <div class="frame-gauge">
-                <div class="gauge-label">FUL</div>
-                <div class="gauge-bar"><div class="gauge-fill" data-level="78"></div></div>
-            </div>
-            <div class="frame-gauge">
-                <div class="gauge-label">SHD</div>
-                <div class="gauge-bar"><div class="gauge-fill" data-level="100"></div></div>
-            </div>
-            <div class="frame-deco-lines">
-                <span></span><span></span><span></span><span></span><span></span>
-            </div>
-        </div>
+        <!-- ===== Hero ===== -->
+        <section class="hero band">
+            <h1 class="hero-title">Systems,<br>data,<br><em>engineering.</em></h1>
 
-        <!-- Right frame panel -->
-        <div class="frame-right">
-            <div class="frame-gauge">
-                <div class="gauge-label">O2</div>
-                <div class="gauge-bar"><div class="gauge-fill" data-level="97"></div></div>
-            </div>
-            <div class="frame-gauge">
-                <div class="gauge-label">TMP</div>
-                <div class="gauge-bar"><div class="gauge-fill" data-level="34"></div></div>
-            </div>
-            <div class="frame-gauge">
-                <div class="gauge-label">COM</div>
-                <div class="gauge-bar"><div class="gauge-fill" data-level="85"></div></div>
-            </div>
-            <div class="frame-deco-lines">
-                <span></span><span></span><span></span><span></span><span></span>
-            </div>
-        </div>
-
-        <!-- Windshield / main content area -->
-        <div class="windshield">
-            <!-- Intro screen -->
-            <div id="intro-screen" class="screen active">
-                <div class="intro-text" id="intro-text"></div>
-                <div class="nav-buttons" id="nav-buttons">
-                    <button class="cockpit-btn" data-target="projects">
-                        <span class="btn-icon"><i class="fas fa-rocket"></i></span>
-                        <span class="btn-label">PROJECTS</span>
-                        <span class="btn-sub">Mission logs</span>
-                    </button>
-                    <button class="cockpit-btn" data-target="experience">
-                        <span class="btn-icon"><i class="fas fa-satellite"></i></span>
-                        <span class="btn-label">EXPERIENCE</span>
-                        <span class="btn-sub">Flight history</span>
-                    </button>
-                    <button class="cockpit-btn" data-target="contact">
-                        <span class="btn-icon"><i class="fas fa-broadcast-tower"></i></span>
-                        <span class="btn-label">CONTACT</span>
-                        <span class="btn-sub">Open comms</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Projects screen -->
-            <div id="projects-screen" class="screen">
-                <div class="screen-header">
-                    <button class="back-btn" data-target="intro"><i class="fas fa-chevron-left"></i> BACK</button>
-                    <h2>MISSION LOGS</h2>
-                </div>
-                <div class="screen-body">
-                    <a class="mission-card" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener noreferrer">
-                        <div class="mission-header">
-                            <h3>DISTRIBUTED KV STORE</h3>
-                            <span class="mission-year">2025</span>
-                        </div>
-                        <p>Designed a Dynamo-inspired database with consistent hashing, replication (RF=2), and client-tunable ONE/QUORUM/ALL consistency.</p>
-                        <div class="mission-tech">
-                            <span>Java</span><span>Sockets</span><span>Consistency</span>
-                        </div>
-                    </a>
-                    <a class="mission-card" href="https://github.com/kernelism/yes-reply" target="_blank" rel="noopener noreferrer">
-                        <div class="mission-header">
-                            <h3>YESREPLY EMAIL PLATFORM</h3>
-                            <span class="mission-year">2024</span>
-                        </div>
-                        <p>Built a monetized communication product combining Stripe billing, AWS SES, FastAPI, and USDC smart contracts for pay-to-reach inboxes.</p>
-                        <div class="mission-tech">
-                            <span>React</span><span>FastAPI</span><span>Stripe</span>
-                        </div>
-                    </a>
-                    <a class="mission-card" href="https://github.com/LaukikPatade/Telemetry-Viewer" target="_blank" rel="noopener noreferrer">
-                        <div class="mission-header">
-                            <h3>TELEMETRY DASHBOARD</h3>
-                            <span class="mission-year">2025</span>
-                        </div>
-                        <p>Delivered a cross-platform real-time telemetry viewer ingesting 1000+ samples/sec with UART/UDP pipelines and MVVM concurrency.</p>
-                        <div class="mission-tech">
-                            <span>C#</span><span>Avalonia</span><span>LiveCharts</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Experience screen -->
-            <div id="experience-screen" class="screen">
-                <div class="screen-header">
-                    <button class="back-btn" data-target="intro"><i class="fas fa-chevron-left"></i> BACK</button>
-                    <h2>FLIGHT HISTORY</h2>
-                </div>
-                <div class="screen-body">
-                    <div class="exp-card">
-                        <div class="exp-timeline-dot"></div>
-                        <div class="exp-header">
-                            <div>
-                                <h3>Project Research Assistant</h3>
-                                <p class="exp-org">Indian Institute of Technology, Bombay</p>
-                            </div>
-                            <span class="exp-date">Sep 2024 — Jul 2025</span>
-                        </div>
-                        <ul class="exp-details">
-                            <li>Built a mineral-intelligence pipeline analyzing 1M+ datapoints using ML and geostatistical methods, improving detection accuracy by 17%.</li>
-                            <li>Developed an interactive analytics platform supporting raster and point-cloud data for visualization and expert insight extraction.</li>
-                            <li>Engineered a fault-tolerant telemetry system with infinite persistence, monitoring 10+ IoT sensors with &lt;200ms latency.</li>
-                        </ul>
+            <div class="hero-side">
+                <figure class="plate">
+                    <div class="plate-inner">
+                        <img src="assets/portrait.jpg" alt="Laukik Patade" width="2000" height="1500">
                     </div>
-                    <div class="exp-card">
-                        <div class="exp-timeline-dot"></div>
-                        <div class="exp-header">
-                            <div>
-                                <h3>Solutions Analyst Intern</h3>
-                                <p class="exp-org">JP Morgan Chase</p>
-                            </div>
-                            <span class="exp-date">Jan 2024 — Jun 2024</span>
-                        </div>
-                        <ul class="exp-details">
-                            <li>Automated credit-risk reporting using Alteryx + Python + Tableau, improving workflow efficiency by 30%.</li>
-                            <li>Built a market-risk analytics dashboard for bond/ticker trends, accelerating decision-making by 25%.</li>
-                            <li>Developed a Python automation suite for JIRA/Bitbucket/Confluence, reducing onboarding effort by 40%.</li>
-                        </ul>
-                    </div>
-                    <div class="exp-card">
-                        <div class="exp-timeline-dot"></div>
-                        <div class="exp-header">
-                            <div>
-                                <h3>Full Stack Developer Intern</h3>
-                                <p class="exp-org">Globalshala Pvt Ltd</p>
-                            </div>
-                            <span class="exp-date">Sep 2022 — Oct 2022</span>
-                        </div>
-                        <ul class="exp-details">
-                            <li>Launched partner pages for 5+ universities, increasing engagement by 20%.</li>
-                            <li>Developed TypeScript REST APIs and integrated Angular + ForgeRock authentication for 5K+ DAUs.</li>
-                            <li>Contributed to a production-grade web platform ensuring high availability and responsive UI.</li>
-                        </ul>
-                    </div>
+                    <figcaption class="plate-caption">
+                        <span>Fig. 01 — Amherst, MA</span>
+                        <span>2026</span>
+                    </figcaption>
+                </figure>
+
+                <p class="hero-bio">MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval. Previously IIT Bombay and JP Morgan Chase.</p>
+
+                <div class="hero-contacts">
+                    <a href="mailto:laukikxpatade@gmail.com">Email<span>laukikxpatade@gmail.com</span></a>
+                    <a href="https://github.com/LaukikPatade" target="_blank" rel="noopener">GitHub<span>LaukikPatade</span></a>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===== Experience ===== -->
+        <section id="l-exp" class="band section">
+            <h2 class="section-label">01 / Experience</h2>
+
+            <article class="row row-exp">
+                <span class="row-meta">Jun 2026 — Present</span>
+                <div class="row-head">
+                    <h3 class="row-title">Software Engineer Intern</h3>
+                    <p class="row-org">Arsenal AI · Remote</p>
+                </div>
+                <div class="row-points">
+                    <p>Designed and shipped an MCP server on a production FastAPI platform with an auth gateway and role-based access controls, exposing 32 internal endpoints to LLM agents through a single governed interface.</p>
+                    <p>Hardened platform reliability by expanding the automated test suite and wiring it into the release pipeline, catching regressions before they reached production.</p>
+                    <p>Drove third-party integrations into the internal operations tooling, automating a manual workflow and improving team efficiency and timekeeping accuracy by 80%.</p>
+                </div>
+            </article>
+
+            <article class="row row-exp">
+                <span class="row-meta">Apr 2026 — Present</span>
+                <div class="row-head">
+                    <h3 class="row-title">Graduate Research Assistant</h3>
+                    <p class="row-org">Center for Intelligent Information Retrieval, UMass Amherst</p>
+                </div>
+                <div class="row-points">
+                    <p>Benchmark a custom generative sparse retriever (Mixture-of-Softmaxes over Llama-3.2-1B, PyTorch) against established baselines (BM25, dense dual-encoders), using controlled experiments and failure-mode analysis to drive each design decision.</p>
+                    <p>Developed a novel query-alignment training stage that nearly doubled nDCG@10 (0.19 → 0.34), measured through rigorous evaluation of query and document encoder outputs.</p>
+                    <p>Built an automated data-generation pipeline that scaled supervised training data 20×+ (6.6k → 130k+ examples) and cut per-step compute, producing a denser, more discriminative training signal.</p>
+                </div>
+            </article>
+
+            <article class="row row-exp">
+                <span class="row-meta">Sep 2024 — Jun 2025</span>
+                <div class="row-head">
+                    <h3 class="row-title">Research Engineer</h3>
+                    <p class="row-org">Indian Institute of Technology Bombay</p>
+                </div>
+                <div class="row-points">
+                    <p>Designed and deployed a scalable ML pipeline (Python, Scikit-learn, AWS SageMaker) over 1M+ datapoints, improving model accuracy 17% and validating results through held-out evaluation.</p>
+                    <p>Built a real-time backend ingesting streaming data at sustained sub-200ms latency, raising throughput 25% via parallel processing and memory-efficient batching.</p>
+                </div>
+            </article>
+
+            <article class="row row-exp">
+                <span class="row-meta">Jan 2024 — Jun 2024</span>
+                <div class="row-head">
+                    <h3 class="row-title">Technology Analyst Intern</h3>
+                    <p class="row-org">JP Morgan Chase</p>
+                </div>
+                <div class="row-points">
+                    <p>Automated data pipelines (Python) over 100K+ records weekly, cutting manual effort 30% and standardizing datasets and metrics for downstream analysis.</p>
+                    <p>Shipped 3 production tools in an Agile/Scrum SDLC, integrating REST APIs across teams from requirements through deployment.</p>
+                </div>
+            </article>
+
+            <article class="row row-exp">
+                <span class="row-meta">Sep 2022 — Dec 2022</span>
+                <div class="row-head">
+                    <h3 class="row-title">Software Engineer Intern</h3>
+                    <p class="row-org">GlobalShala Pvt Ltd · Remote</p>
+                </div>
+                <div class="row-points">
+                    <p>Shipped React.js/TypeScript features and REST APIs (Node.js) in a microservices architecture, lifting engagement 20% across 5K+ daily active users.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== Projects ===== -->
+        <section id="l-prj" class="band section">
+            <h2 class="section-label">02 / Projects</h2>
+
+            <a class="row row-prj" href="https://github.com/LaukikPatade" target="_blank" rel="noopener">
+                <span class="row-meta">2026</span>
+                <div class="row-head">
+                    <h3 class="row-title row-title-lg">EC2ER</h3>
+                    <p class="row-blurb">Fine-tuned 7B–8B open LLMs (LLaMA-3.1, Mistral, Qwen, Gemma) with LoRA and benchmarked each against a shared evaluation suite, reaching 400% (LLaMA-3.1-8B) and 50% (Mistral-7B) gains over baseline on emotional-reasoning tasks. Multi-agent synthetic data pipeline (AutoGen) generates structured supervision from plain text; models served over vLLM for fast evaluation.</p>
+                </div>
+                <div class="chips">
+                    <span>PyTorch</span><span>vLLM</span><span>LoRA</span>
+                </div>
+            </a>
+
+            <a class="row row-prj" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener">
+                <span class="row-meta">2025</span>
+                <div class="row-head">
+                    <h3 class="row-title row-title-lg">Distributed KV Store</h3>
+                    <p class="row-blurb">Dynamo-inspired database with consistent hashing, replication (RF=2), and client-tunable ONE/QUORUM/ALL consistency.</p>
+                </div>
+                <div class="chips">
+                    <span>Java</span><span>Sockets</span><span>Consistency</span>
+                </div>
+            </a>
+
+            <a class="row row-prj" href="https://github.com/LaukikPatade/Telemetry-Viewer" target="_blank" rel="noopener">
+                <span class="row-meta">2025</span>
+                <div class="row-head">
+                    <h3 class="row-title row-title-lg">Telemetry Dashboard</h3>
+                    <p class="row-blurb">Cross-platform real-time telemetry viewer ingesting 1000+ samples/sec with UART/UDP pipelines and MVVM concurrency.</p>
+                </div>
+                <div class="chips">
+                    <span>C#</span><span>Avalonia</span><span>LiveCharts</span>
+                </div>
+            </a>
+        </section>
+
+        <!-- ===== Research ===== -->
+        <section id="l-res" class="band section">
+            <h2 class="section-label">03 / Research</h2>
+
+            <article class="row row-res">
+                <span class="row-meta row-kind">Preprint · 2026</span>
+                <h3 class="row-title">From Emotion Classification to Emotional Reasoning: Enhancing Emotional Intelligence in LLMs</h3>
+                <div class="row-points">
+                    <p>Sreedar, A., Pillay, R., Patade, L.</p>
+                    <span class="row-venue">arXiv</span>
+                </div>
+            </article>
+
+            <article class="row row-res">
+                <span class="row-meta row-kind">Preprint · 2026</span>
+                <h3 class="row-title">Optimizing Path Planning using Deep Reinforcement Learning for UGVs in Precision Agriculture</h3>
+                <div class="row-points">
+                    <p>Patade, L., Rane, R., Pillai, S.</p>
+                    <span class="row-venue">arXiv</span>
+                </div>
+            </article>
+
+            <article class="row row-res">
+                <span class="row-meta row-kind">In progress</span>
+                <h3 class="row-title">Generative sparse retrieval with Mixture-of-Softmaxes</h3>
+                <div class="row-points">
+                    <p>Query-alignment training stage nearly doubling nDCG@10 (0.19 → 0.34) against BM25 and dense dual-encoder baselines.</p>
+                    <span class="row-venue">CIIR, UMass Amherst · 2026</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== Contact ===== -->
+        <section id="l-con" class="band contact">
+            <div class="contact-main">
+                <h2 class="contact-title">Contact me</h2>
+                <p class="contact-sub">Open to software engineering and systems roles. Email is fastest.</p>
+
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="field">
+                        <label for="cf-name">Name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-email">Email</label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-message">Message</label>
+                        <textarea id="cf-message" name="message" required></textarea>
+                    </div>
+                    <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+                    <button type="submit">Send transmission</button>
+                </form>
             </div>
 
-            <!-- Contact screen -->
-            <div id="contact-screen" class="screen">
-                <div class="screen-header">
-                    <button class="back-btn" data-target="intro"><i class="fas fa-chevron-left"></i> BACK</button>
-                    <h2>OPEN COMMS</h2>
-                </div>
-                <div class="screen-body contact-body">
-                    <p class="comms-subtitle">Transmission channels available. Pick your frequency.</p>
-                    <div class="comms-grid">
-                        <a href="mailto:lpatade@umass.edu" class="comm-link">
-                            <i class="fas fa-envelope"></i>
-                            <span>Email</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/laukik-patade-283982214/" target="_blank" class="comm-link">
-                            <i class="fab fa-linkedin"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://github.com/LaukikPatade" target="_blank" class="comm-link">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="#" class="comm-link">
-                            <i class="fas fa-file-alt"></i>
-                            <span>Resume</span>
-                        </a>
-                    </div>
-                </div>
+            <div class="contact-links">
+                <a href="mailto:laukikxpatade@gmail.com">Email<span>laukikxpatade@gmail.com</span></a>
+                <a href="tel:+14132754750">Phone<span>(413) 275-4750</span></a>
+                <a href="https://linkedin.com/in/laukik-patade" target="_blank" rel="noopener">LinkedIn<span>laukik-patade</span></a>
+                <a href="https://github.com/LaukikPatade" target="_blank" rel="noopener">GitHub<span>LaukikPatade</span></a>
             </div>
-        </div>
-
-        <!-- Bottom dashboard -->
-        <div class="frame-bottom">
-            <div class="dash-section">
-                <span class="dash-label">COORD</span>
-                <span class="dash-value" id="dash-coord">42.3770 N, 72.5199 W</span>
-            </div>
-            <div class="dash-section">
-                <span class="dash-label">SPEED</span>
-                <span class="dash-value" id="dash-speed">0.87c</span>
-            </div>
-            <div class="dash-section">
-                <span class="dash-label">SECTOR</span>
-                <span class="dash-value" id="dash-sector">UMASS-α</span>
-            </div>
-            <div class="dash-section">
-                <span class="dash-label">STATUS</span>
-                <span class="dash-value status-ok" id="dash-status">ALL SYSTEMS NOMINAL</span>
-            </div>
-        </div>
+        </section>
     </div>
 
     <script src="script.js"></script>

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# The whole repo is uploaded as the GitHub Pages artifact, so anything kept here
+# is published. Working files stay out.
+
+# Design reference bundle — carries a proprietary prototype runtime
+# (support.js, image-slot.js) that is reference-only, not ours to redistribute.
+design_handoff_portfolio_ledger/
+
+# Archives and photo originals. assets/portrait.jpg is the derived web version
+# that the page actually loads; keep the originals locally.
+*.zip
+assets/IMG_2060.jpeg
