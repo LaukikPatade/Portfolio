@@ -583,8 +583,11 @@ img {
         gap: 10px 20px;
     }
 
+    /* Five links no longer fit on one line on a narrow phone, so let them wrap
+       rather than push the page into horizontal overflow. */
     .nav-links {
-        gap: 16px;
+        gap: 6px 14px;
+        flex-wrap: wrap;
         order: 3;
         width: 100%;
     }
@@ -600,5 +603,205 @@ img {
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
+    }
+}
+
+/* ===== Intro splash ============================================
+   A paper plate with the name knocked out of it, so each letterform is a
+   window onto the page. The zoom drives one letter's stroke out until it
+   covers the viewport, which reveals the site without ever fading it in.
+   Default is hidden: script.js adds .intro--on, so no-JS visitors land
+   straight on the page instead of behind an overlay they can't dismiss. */
+
+.intro {
+    display: none;
+}
+
+.intro--on {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    /* Must stay transparent. The ink comes from the masked <rect> inside the
+       SVG; painting the container ink too would put an opaque layer *behind*
+       the letter-holes, so they'd reveal ink instead of the page. */
+    background: transparent;
+}
+
+/* Locks the page while the splash owns the screen. */
+.intro-lock,
+.intro-lock body {
+    overflow: hidden;
+}
+
+/* Sits between the plate and the page: the letter-holes read as clean paper
+   while the name is on screen, then this fades during the push so the live page
+   arrives through the letters exactly as the hole opens up. */
+.intro-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    opacity: 1;
+}
+
+.intro--zooming .intro-fill {
+    opacity: 0;
+    transition: opacity calc(var(--intro-zoom-ms, 1500ms) * .55) linear;
+}
+
+.intro svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Scoped to the painted plate: a plain `.intro rect` would also match the
+   mask's white rect and knock its luminance down, making the plate translucent. */
+#intro-zoom > rect {
+    fill: var(--ink);
+}
+
+.intro-line {
+    font-family: Archivo, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 300px;
+    letter-spacing: -.01em;
+}
+
+#intro-zoom {
+    /* transform-origin is set from the target glyph's measured box. */
+    transform: scale(1);
+    will-change: transform;
+}
+
+/* Letters ease in, then the push through the glyph accelerates away. */
+.intro--settling #intro-zoom {
+    transition: transform 620ms cubic-bezier(.16, .84, .3, 1);
+}
+
+.intro--zooming #intro-zoom {
+    transition: transform var(--intro-zoom-ms, 1500ms) cubic-bezier(.62, .01, .84, .18);
+}
+
+.intro--out {
+    transition: opacity 260ms linear;
+    opacity: 0;
+}
+
+.intro-skip {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(20px, 5vh, 44px);
+    transform: translateX(-50%);
+    margin: 0;
+    font: 500 9.5px/1 var(--mono);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(233, 225, 209, .5);
+    opacity: 0;
+    transition: opacity 400ms ease 700ms;
+}
+
+.intro--settling .intro-skip {
+    opacity: 1;
+}
+
+.intro--zooming .intro-skip {
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+@media (max-width: 640px) {
+    .intro-line {
+        font-size: 340px;
+    }
+}
+
+/* ===== Motion ==================================================
+   Subtle, and all of it opt-in: the reveal styles only bite once script.js
+   adds .js-reveal, so a no-JS visitor gets a fully visible page rather than
+   content stuck at opacity 0. Every rule here sits behind a
+   prefers-reduced-motion guard. */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Rows and labels lift in as they arrive. --reveal-delay staggers siblings. */
+.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.js-reveal .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 620ms cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms),
+        transform 620ms cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms);
+}
+
+/* Anything already on screen at load appears without animating — it would
+   otherwise play out underneath the intro's reveal. */
+.js-reveal .reveal.is-instant {
+    transition: none;
+}
+
+/* Nav: a rule sweeps under the link rather than just changing colour. */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* Project rows already invert on hover; let the metadata drift with it. */
+.row-prj .row-meta,
+.row-prj .chips {
+    transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.row-prj:hover .row-meta,
+.row-prj:focus-visible .row-meta {
+    transform: translateX(4px);
+}
+
+.row-prj:hover .chips,
+.row-prj:focus-visible .chips {
+    transform: translateX(-4px);
+}
+
+/* Contact rows nudge the same way as they light up. */
+.contact-links a span {
+    transition: color 140ms ease, transform 240ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.contact-links a:hover span,
+.contact-links a:focus-visible span {
+    transform: translateX(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-reveal .reveal {
+        opacity: 1;
+        transform: none;
     }
 }

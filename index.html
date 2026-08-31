@@ -7,10 +7,32 @@
     <meta name="description" content="Laukik Patade — MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- ===== Intro: name splash, then push in through one letter =====
+         The paper-coloured plate is knocked out by the letterforms, so every
+         glyph is a hole onto the page below. Zooming into the D's stem makes
+         that hole fill the screen. Hidden until script.js opts in, so a
+         no-JS visitor never meets a plate they cannot dismiss. -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro-fill" id="intro-fill"></div>
+        <svg id="intro-svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <defs>
+                <mask id="intro-knock" maskUnits="userSpaceOnUse" x="-400" y="-300" width="2000" height="1240">
+                    <rect id="intro-mask-bg" x="-400" y="-300" width="2000" height="1240" fill="#fff"/>
+                    <text class="intro-line" id="intro-l1" x="600" y="280" text-anchor="middle" fill="#000">LAUKIK</text>
+                    <text class="intro-line" id="intro-l2" x="600" y="600" text-anchor="middle" fill="#000">PATADE</text>
+                </mask>
+            </defs>
+            <g id="intro-zoom">
+                <rect id="intro-plate" x="-400" y="-300" width="2000" height="1240" mask="url(#intro-knock)"/>
+            </g>
+        </svg>
+        <p class="intro-skip" id="intro-skip">Click to skip</p>
+    </div>
+
     <div class="page">
         <div class="grid-layer" aria-hidden="true"></div>
 
@@ -21,6 +43,7 @@
                 <a href="#l-exp">Experience</a>
                 <a href="#l-prj">Projects</a>
                 <a href="#l-res">Research</a>
+                <a href="#l-edu">Education</a>
                 <a href="#l-con">Contact</a>
             </nav>
             <span class="nav-place">Amherst, MA</span>
@@ -41,7 +64,7 @@
                     </figcaption>
                 </figure>
 
-                <p class="hero-bio">MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval. Previously IIT Bombay and JP Morgan Chase.</p>
+                <p class="hero-bio">MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval. Previously IIT Bombay and JPMorgan Chase.</p>
 
                 <div class="hero-contacts">
                     <a href="mailto:laukikxpatade@gmail.com">Email<span>laukikxpatade@gmail.com</span></a>
@@ -61,34 +84,23 @@
                     <p class="row-org">Arsenal AI · Remote</p>
                 </div>
                 <div class="row-points">
-                    <p>Designed and shipped an MCP server on a production FastAPI platform with an auth gateway and role-based access controls, exposing 32 internal endpoints to LLM agents through a single governed interface.</p>
-                    <p>Hardened platform reliability by expanding the automated test suite and wiring it into the release pipeline, catching regressions before they reached production.</p>
-                    <p>Drove third-party integrations into the internal operations tooling, automating a manual workflow and improving team efficiency and timekeeping accuracy by 80%.</p>
-                </div>
-            </article>
-
-            <article class="row row-exp">
-                <span class="row-meta">Apr 2026 — Present</span>
-                <div class="row-head">
-                    <h3 class="row-title">Graduate Research Assistant</h3>
-                    <p class="row-org">Center for Intelligent Information Retrieval, UMass Amherst</p>
-                </div>
-                <div class="row-points">
-                    <p>Benchmark a custom generative sparse retriever (Mixture-of-Softmaxes over Llama-3.2-1B, PyTorch) against established baselines (BM25, dense dual-encoders), using controlled experiments and failure-mode analysis to drive each design decision.</p>
-                    <p>Developed a novel query-alignment training stage that nearly doubled nDCG@10 (0.19 → 0.34), measured through rigorous evaluation of query and document encoder outputs.</p>
-                    <p>Built an automated data-generation pipeline that scaled supervised training data 20×+ (6.6k → 130k+ examples) and cut per-step compute, producing a denser, more discriminative training signal.</p>
+                    <p>Shipped a Pennsylvania probate estate-management platform end to end — FastAPI, React/TypeScript, PostgreSQL/pgvector, Celery, AWS.</p>
+                    <p>Built an LLM ingestion pipeline on Textract and Bedrock that reads 21 legal document types into a structured ledger, with per-field confidence and human review.</p>
+                    <p>Hardened 31 gated routes with optimistic locking, idempotent replay, KMS-encrypted storage, and server-side authorization.</p>
+                    <p>Added a RAG assistant and an MCP server exposing 32 endpoints to AI agents, behind a 3.8K-case CI suite.</p>
                 </div>
             </article>
 
             <article class="row row-exp">
                 <span class="row-meta">Sep 2024 — Jun 2025</span>
                 <div class="row-head">
-                    <h3 class="row-title">Research Engineer</h3>
-                    <p class="row-org">Indian Institute of Technology Bombay</p>
+                    <h3 class="row-title">Software Engineer</h3>
+                    <p class="row-org">NCAIR, Indian Institute of Technology Bombay · Mumbai</p>
                 </div>
                 <div class="row-points">
-                    <p>Designed and deployed a scalable ML pipeline (Python, Scikit-learn, AWS SageMaker) over 1M+ datapoints, improving model accuracy 17% and validating results through held-out evaluation.</p>
-                    <p>Built a real-time backend ingesting streaming data at sustained sub-200ms latency, raising throughput 25% via parallel processing and memory-efficient batching.</p>
+                    <p>Event-driven telemetry system ingesting multi-sensor IoT streams at sustained sub-200ms latency.</p>
+                    <p>Geospatial ML pipelines over 1M+ datapoints: mineral detection accuracy up 17%, query latency down 30%.</p>
+                    <p>Real-time multi-camera vision pipeline matching identities with visual embeddings and FAISS — throughput up 25%.</p>
                 </div>
             </article>
 
@@ -96,11 +108,12 @@
                 <span class="row-meta">Jan 2024 — Jun 2024</span>
                 <div class="row-head">
                     <h3 class="row-title">Technology Analyst Intern</h3>
-                    <p class="row-org">JP Morgan Chase</p>
+                    <p class="row-org">JPMorgan Chase · Mumbai</p>
                 </div>
                 <div class="row-points">
-                    <p>Automated data pipelines (Python) over 100K+ records weekly, cutting manual effort 30% and standardizing datasets and metrics for downstream analysis.</p>
-                    <p>Shipped 3 production tools in an Agile/Scrum SDLC, integrating REST APIs across teams from requirements through deployment.</p>
+                    <p>Automated ETL in Python and Alteryx over 100K+ financial records weekly, cutting reporting effort 30%.</p>
+                    <p>Standardized credit and market risk metrics across global risk teams.</p>
+                    <p>Built a risk dashboard for near real-time fixed income and equity exposure.</p>
                 </div>
             </article>
 
@@ -111,7 +124,7 @@
                     <p class="row-org">GlobalShala Pvt Ltd · Remote</p>
                 </div>
                 <div class="row-points">
-                    <p>Shipped React.js/TypeScript features and REST APIs (Node.js) in a microservices architecture, lifting engagement 20% across 5K+ daily active users.</p>
+                    <p>React/TypeScript features and Node REST APIs with Redis caching — engagement up 20% across 5K+ daily users, response times down 20%.</p>
                 </div>
             </article>
         </section>
@@ -120,36 +133,25 @@
         <section id="l-prj" class="band section">
             <h2 class="section-label">02 / Projects</h2>
 
-            <a class="row row-prj" href="https://github.com/LaukikPatade" target="_blank" rel="noopener">
-                <span class="row-meta">2026</span>
-                <div class="row-head">
-                    <h3 class="row-title row-title-lg">EC2ER</h3>
-                    <p class="row-blurb">Fine-tuned 7B–8B open LLMs (LLaMA-3.1, Mistral, Qwen, Gemma) with LoRA and benchmarked each against a shared evaluation suite, reaching 400% (LLaMA-3.1-8B) and 50% (Mistral-7B) gains over baseline on emotional-reasoning tasks. Multi-agent synthetic data pipeline (AutoGen) generates structured supervision from plain text; models served over vLLM for fast evaluation.</p>
-                </div>
-                <div class="chips">
-                    <span>PyTorch</span><span>vLLM</span><span>LoRA</span>
-                </div>
-            </a>
-
             <a class="row row-prj" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener">
                 <span class="row-meta">2025</span>
                 <div class="row-head">
-                    <h3 class="row-title row-title-lg">Distributed KV Store</h3>
-                    <p class="row-blurb">Dynamo-inspired database with consistent hashing, replication (RF=2), and client-tunable ONE/QUORUM/ALL consistency.</p>
+                    <h3 class="row-title row-title-lg">DistributedKVStore</h3>
+                    <p class="row-blurb">Dynamo-inspired store with consistent hashing, virtual nodes, and quorum replication (RF=2, ONE/QUORUM/ALL). Log-structured engine over concurrent TCP RPC, tunable per request, correct under simulated node failure.</p>
                 </div>
                 <div class="chips">
-                    <span>Java</span><span>Sockets</span><span>Consistency</span>
+                    <span>Java</span><span>Consistent Hashing</span><span>Concurrency</span>
                 </div>
             </a>
 
-            <a class="row row-prj" href="https://github.com/LaukikPatade/Telemetry-Viewer" target="_blank" rel="noopener">
-                <span class="row-meta">2025</span>
+            <a class="row row-prj" href="https://github.com/kernelism/ama.ai" target="_blank" rel="noopener">
+                <span class="row-meta">2026</span>
                 <div class="row-head">
-                    <h3 class="row-title row-title-lg">Telemetry Dashboard</h3>
-                    <p class="row-blurb">Cross-platform real-time telemetry viewer ingesting 1000+ samples/sec with UART/UDP pipelines and MVVM concurrency.</p>
+                    <h3 class="row-title row-title-lg">ama.ai</h3>
+                    <p class="row-blurb">Retrieval-augmented document Q&amp;A in React and FastAPI. FAISS over sentence-transformer embeddings returns grounded, source-cited answers; a layout-aware parser structures dense documents.</p>
                 </div>
                 <div class="chips">
-                    <span>C#</span><span>Avalonia</span><span>LiveCharts</span>
+                    <span>React</span><span>FastAPI</span><span>FAISS</span>
                 </div>
             </a>
         </section>
@@ -157,6 +159,18 @@
         <!-- ===== Research ===== -->
         <section id="l-res" class="band section">
             <h2 class="section-label">03 / Research</h2>
+
+            <article class="row row-exp">
+                <span class="row-meta">Apr 2026 — Present</span>
+                <div class="row-head">
+                    <h3 class="row-title">Graduate Research Assistant</h3>
+                    <p class="row-org">Center for Intelligent Information Retrieval, UMass Amherst · Amherst, MA</p>
+                </div>
+                <div class="row-points">
+                    <p>Trained a generative sparse retriever — Mixture-of-Softmaxes head over Llama-3.2-1B, 4× A100 on Slurm — against BM25 and dense dual-encoder baselines.</p>
+                    <p>A bidirectional alignment objective raised nDCG@10 2.6× (0.19 → 0.52) over the base generator.</p>
+                </div>
+            </article>
 
             <article class="row row-res">
                 <span class="row-meta row-kind">Preprint · 2026</span>
@@ -175,13 +189,33 @@
                     <span class="row-venue">arXiv</span>
                 </div>
             </article>
+        </section>
 
-            <article class="row row-res">
-                <span class="row-meta row-kind">In progress</span>
-                <h3 class="row-title">Generative sparse retrieval with Mixture-of-Softmaxes</h3>
+        <!-- ===== Education ===== -->
+        <section id="l-edu" class="band section">
+            <h2 class="section-label">04 / Education</h2>
+
+            <article class="row row-exp">
+                <span class="row-meta">Sep 2025 — May 2027</span>
+                <div class="row-head">
+                    <h3 class="row-title">MS in Computer Science</h3>
+                    <p class="row-org">University of Massachusetts Amherst</p>
+                </div>
                 <div class="row-points">
-                    <p>Query-alignment training stage nearly doubling nDCG@10 (0.19 → 0.34) against BM25 and dense dual-encoder baselines.</p>
-                    <span class="row-venue">CIIR, UMass Amherst · 2026</span>
+                    <p>GPA 3.71</p>
+                    <p>Distributed Systems · Advanced NLP · Information Retrieval · Statistical Computing</p>
+                </div>
+            </article>
+
+            <article class="row row-exp">
+                <span class="row-meta">Aug 2020 — Jul 2024</span>
+                <div class="row-head">
+                    <h3 class="row-title">Bachelor in Electrical and Computer Engineering</h3>
+                    <p class="row-org">University of Mumbai</p>
+                </div>
+                <div class="row-points">
+                    <p>GPA 3.67</p>
+                    <p>Data Structures &amp; Algorithms · Operating Systems · OOP · Database Systems</p>
                 </div>
             </article>
         </section>
@@ -215,6 +249,7 @@
                 <a href="tel:+14132754750">Phone<span>(413) 275-4750</span></a>
                 <a href="https://linkedin.com/in/laukik-patade" target="_blank" rel="noopener">LinkedIn<span>laukik-patade</span></a>
                 <a href="https://github.com/LaukikPatade" target="_blank" rel="noopener">GitHub<span>LaukikPatade</span></a>
+                <a href="assets/RESUME_LAUKIK.pdf" target="_blank" rel="noopener">Résumé<span>PDF</span></a>
             </div>
         </section>
     </div>

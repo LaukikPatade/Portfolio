@@ -12,3 +12,6 @@ design_handoff_portfolio_ledger/
 # that the page actually loads; keep the originals locally.
 *.zip
 assets/IMG_2060.jpeg
+
+# Local tooling state, not site content
+.instance/
