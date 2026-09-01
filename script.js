@@ -133,7 +133,7 @@
 
             // A modest margin past the viewBox is all the plate needs: scaling up
             // about an interior point only ever grows it. Keeping the mask region
-            // small also keeps it rasterisable — a region tens of thousands of
+            // small also keeps it rasterisable, a region tens of thousands of
             // units square blows past the surface limit and Chrome drops the mask.
             const grow = 0.12;
             const box = {
@@ -173,7 +173,7 @@
         zoom.style.transformOrigin = `${ox}px ${oy}px`;
 
         // Drive the bar wider than the viewport. Its width is the binding
-        // constraint — the bar already spans the cap height vertically.
+        // constraint, the bar already spans the cap height vertically.
         const ctm = svg.getScreenCTM();
         const unitsToPx = ctm ? Math.abs(ctm.a) : 1;
         const stemPx = Math.max(1, ext.width * stem.width * unitsToPx);
@@ -216,11 +216,38 @@
     }
 })();
 
+// ===== Collapsible rows ====================================================
+// Rows collapse to their header and open to reveal the description. The CSS
+// default is open, and collapsing only switches on here, so a visitor without
+// JS gets the whole page rather than a set of headers that will not open.
+
+(function collapsibles() {
+    const toggles = document.querySelectorAll('.row .row-toggle');
+    if (!toggles.length) return;
+
+    document.documentElement.classList.add('js-collapse');
+
+    document.addEventListener('click', (e) => {
+        // Links inside a row do their own thing.
+        if (e.target.closest('a')) return;
+        // Clicking the revealed text should not close the row underneath you.
+        if (e.target.closest('.row-collapse')) return;
+
+        const row = e.target.closest('.row');
+        if (!row) return;
+        const toggle = row.querySelector('.row-toggle');
+        if (!toggle) return;
+
+        const open = row.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+})();
+
 // ===== Scroll reveals ======================================================
 // Rows lift in as they come into view, staggered within each section. The
 // hidden state is gated behind .js-reveal, added here, so the page is fully
 // visible when this never runs. Anything already on screen is shown without
-// animating — it would otherwise play out underneath the intro's reveal.
+// animating, it would otherwise play out underneath the intro's reveal.
 
 (function reveals() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -235,7 +262,7 @@
     const STAGGER_MAX = 260;
     // Fully permissive: anything with a pixel on screen gets shown. The observer
     // does the tasteful early trigger; this only has to guarantee nothing is
-    // stranded invisible — at maximum scroll a row sitting in the bottom slice
+    // stranded invisible, at maximum scroll a row sitting in the bottom slice
     // of the viewport would never satisfy a tighter margin.
 
     // Stagger by position among same-parent siblings.
@@ -264,7 +291,7 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
 
     // Position-based fallback on scroll/resize. Redundant when the observer is
-    // delivering, but it means the reveal never depends on a single mechanism —
+    // delivering, but it means the reveal never depends on a single mechanism ,
     // and unlike a blanket timer it won't dump every row on screen at once if
     // the visitor simply sits still for a while.
     let last = 0;
@@ -276,7 +303,7 @@
         Array.from(pending).forEach(el => {
             // Only the top edge matters. Requiring the element to still be on
             // screen (r.bottom > 0) strands every row the visitor scrolled
-            // straight past — jumping to a nav anchor left 11 of them
+            // straight past, jumping to a nav anchor left 11 of them
             // permanently invisible.
             const r = el.getBoundingClientRect();
             if (r.top < limit) show(el);
@@ -357,8 +384,8 @@ if (form) {
             return;
         }
 
-        const subject = `Portfolio enquiry — ${name.value.trim()}`;
-        const body = `${message.value.trim()}\n\n—\n${name.value.trim()}\n${email.value.trim()}`;
+        const subject = `Portfolio enquiry from ${name.value.trim()}`;
+        const body = `${message.value.trim()}\n\n--\n${name.value.trim()}\n${email.value.trim()}`;
 
         window.location.href =
             `mailto:${CONTACT_ADDRESS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

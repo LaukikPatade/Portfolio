@@ -1,9 +1,9 @@
-# Portfolio — Ledger
+# Portfolio: Ledger
 
 Personal portfolio for Laukik Patade. Single page, four sections reached by a sticky
 top nav: Experience, Projects, Research, Contact.
 
-Static HTML/CSS/JS with no build step — deployed to GitHub Pages by
+Static HTML/CSS/JS with no build step, deployed to GitHub Pages by
 `.github/workflows/static.yml` on every push to `main`.
 
 ## Files
@@ -20,7 +20,7 @@ design_handoff_portfolio_ledger/   design reference bundle, not shipped code
 
 ## Design
 
-Editorial "ledger" aesthetic — warm beige paper, ruled full-bleed rows, serif display
+Editorial "ledger" aesthetic, warm beige paper, ruled full-bleed rows, serif display
 type, mono metadata labels, square corners everywhere. The only shadow on the page is
 the photo plate's `6px 6px 0` hard offset.
 
@@ -36,23 +36,23 @@ Every token lives in `:root` in `styles.css`:
 
 `--rule` / `--rule2` / `--hover` derive from ink at .22 / .28 / .06 alpha. Density
 (`--rowpad`, `--title`, `--colgap`, …) and the background-grid variables are grouped
-below the palette — the handoff bundle documents alternate palettes (Bone, Ink) and
+below the palette, the handoff bundle documents alternate palettes (Bone, Ink) and
 density scales (Airy, Compact) if you want to reshape the page.
 
 **Type**: Instrument Serif 400 (+ italic) for display, Archivo 400/500/600 for body,
-JetBrains Mono 400/500 for all metadata, chips and buttons — always uppercase with
+JetBrains Mono 400/500 for all metadata, chips and buttons, always uppercase with
 wide letter-spacing. Loaded from Google Fonts.
 
 **Layout**: horizontal padding is `clamp(24px, 5vw, 72px)` throughout. Below 900px
 every multi-column grid collapses to one column, keeping the rules; the hero puts the
 photo plate first.
 
-Note: `.page` must not get `overflow: hidden` — it breaks the sticky nav.
+Note: `.page` must not get `overflow: hidden`, it breaks the sticky nav.
 
 ## Editing content
 
 All content is inline in `index.html`. Experience, project and research entries follow
-one repeating row pattern each (`.row-exp`, `.row-prj`, `.row-res`) — copy a row and
+one repeating row pattern each (`.row-exp`, `.row-prj`, `.row-res`), copy a row and
 edit the text.
 
 ## Contact form

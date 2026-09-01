@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Portfolio — Ledger
+   Portfolio: Ledger
    Editorial ledger aesthetic: warm beige paper, ruled full-bleed rows,
    serif display type, mono metadata labels. Square corners everywhere.
    ========================================================================== */
 
 :root {
-    /* Palette — Warm beige */
+    /* Palette: Warm beige */
     --paper: #ddd4c2;
     --ink: #1b1917;
     --body: #3f3931;
@@ -16,14 +16,20 @@
     /* Derived rules */
     --rule: rgba(27, 25, 23, .22);
     --rule2: rgba(27, 25, 23, .28);
-    --hover: rgba(27, 25, 23, .06);
+    /* Text colours for a row inverted to ink on hover. Taken from the
+       handoff's "Ink" palette, so the dark state stays inside the design
+       system instead of being invented per rule. */
+    --on-ink: #e9e1d1;
+    --on-ink-body: #c3baa9;
+    --on-ink-muted: #8d8474;
+    --on-ink-accent: #d08a5a;
 
-    /* Background grid — Ruled rows */
+    /* Background grid: Ruled rows */
     --grid-a: rgba(27, 25, 23, .022);
     --grid-b: rgba(27, 25, 23, .045);
     --grid-size: 32px;
 
-    /* Density — Standard */
+    /* Density: Standard */
     --rowpad: 24px;
     --rowpad-b: 26px;
     --labelpad: 22px;
@@ -66,7 +72,7 @@ img {
     max-width: 100%;
 }
 
-/* Page wrapper — no overflow:hidden here, it breaks the sticky nav. */
+/* Page wrapper: no overflow:hidden here, it breaks the sticky nav. */
 .page {
     position: relative;
     min-height: 100vh;
@@ -143,7 +149,7 @@ img {
     border-bottom: 1px solid var(--ink);
 }
 
-/* Sized so the type's ink height — cap-top of "S" to descender of "g" — equals
+/* Sized so the type's ink height, cap-top of "S" to descender of "g", equals
    the photo plate's height, and nudged up by the first line's half-leading so
    the cap-top sits flush with the plate's top edge rather than the line box.
    The handoff's flat 136px cap would stop this tracking past ~1360px wide. */
@@ -183,7 +189,7 @@ img {
     border: 1px solid var(--rule2);
 }
 
-/* The handoff pins this to height:262px, which crops the photo — and crops it
+/* The handoff pins this to height:262px, which crops the photo, and crops it
    deeper as the frame widens. Matching the photo's own 4:3 ratio shows the full
    frame uncropped at every viewport. */
 .plate-inner img {
@@ -252,9 +258,9 @@ img {
 
 .section-label {
     margin: 0;
-    padding: var(--labelpad) var(--pad-x) 10px;
-    font: 500 10.5px/1 var(--mono);
-    letter-spacing: .16em;
+    padding: var(--labelpad) var(--pad-x) 12px;
+    font: 500 17px/1 var(--mono);
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--muted);
 }
@@ -306,11 +312,7 @@ img {
 
 .row-exp {
     grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.1fr);
-    transition: background 140ms ease;
-}
-
-.row-exp:hover {
-    background: var(--hover);
+    transition: background 140ms ease, color 140ms ease;
 }
 
 /* --- Project rows: hover inverts the entire row --- */
@@ -371,11 +373,7 @@ img {
 
 .row-res {
     grid-template-columns: 150px minmax(0, 1fr) minmax(0, .9fr);
-    transition: background 140ms ease;
-}
-
-.row-res:hover {
-    background: var(--hover);
+    transition: background 140ms ease, color 140ms ease;
 }
 
 .row-res .row-title {
@@ -390,6 +388,49 @@ img {
     font: 500 10.5px/1.5 var(--mono);
     letter-spacing: .06em;
     color: var(--muted);
+}
+
+/* The arXiv id links out; keep it muted like the rest of the venue line
+   rather than taking the global accent link colour. */
+.row-venue a {
+    color: inherit;
+    transition: color 140ms ease;
+}
+
+.row-venue a:hover,
+.row-venue a:focus-visible {
+    color: var(--accent);
+}
+
+/* Every row inverts to ink on hover, matching the project rows. Each nested
+   colour is restated for the dark ground: the accent and body tones used at
+   rest are far too dark to read against ink. */
+.row-exp:hover,
+.row-res:hover {
+    background: var(--ink);
+    color: var(--on-ink);
+}
+
+.row-exp:hover .row-title,
+.row-res:hover .row-title {
+    color: var(--on-ink);
+}
+
+.row-exp:hover .row-org,
+.row-res:hover .row-kind {
+    color: var(--on-ink-accent);
+}
+
+.row-exp:hover .row-points p,
+.row-res:hover .row-points p {
+    color: var(--on-ink-body);
+}
+
+.row-exp:hover .row-meta,
+.row-res:hover .row-meta,
+.row-exp:hover .row-venue,
+.row-res:hover .row-venue {
+    color: var(--on-ink-muted);
 }
 
 /* ===== Contact ================================================= */
@@ -550,7 +591,7 @@ img {
         padding-bottom: 0;
     }
 
-    /* Single column — the plate uses the full width again. */
+    /* Single column: the plate uses the full width again. */
     .plate {
         max-width: 100%;
         margin-left: 0;
@@ -744,7 +785,7 @@ img {
         transform 620ms cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms);
 }
 
-/* Anything already on screen at load appears without animating — it would
+/* Anything already on screen at load appears without animating, it would
    otherwise play out underneath the intro's reveal. */
 .js-reveal .reveal.is-instant {
     transition: none;
@@ -804,4 +845,105 @@ img {
         opacity: 1;
         transform: none;
     }
+}
+
+
+/* ===== Collapsible rows ========================================
+   Every row collapses to its header and opens to reveal the description.
+   The open state is the default so a visitor without JS reads the whole page;
+   script.js adds .js-collapse to switch collapsing on. */
+
+.row-toggle {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.row-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Chevron drawn from borders rather than a glyph, so it inherits the row's
+   colour on hover and rotates instead of swapping characters. */
+.row-toggle::after {
+    content: '';
+    flex: none;
+    width: .3em;
+    height: .3em;
+    margin-left: auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: .4;
+    transform: rotate(45deg);
+    transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.row-toggle[aria-expanded="true"]::after {
+    transform: rotate(-135deg);
+}
+
+/* 0fr to 1fr animates the height without needing a fixed pixel value. */
+.row-collapse {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.row-collapse-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* No transition on grid-template-rows. Chrome 152 will not interpolate
+   0fr to 1fr here: with a transition declared the track stays pinned at 0px
+   and the row never opens. The height therefore snaps, and the content fades
+   in to soften it. */
+.js-collapse .row-collapse {
+    grid-template-rows: 0fr;
+}
+
+.js-collapse .row.is-open .row-collapse {
+    grid-template-rows: 1fr;
+}
+
+.js-collapse .row-collapse-inner > * {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+.js-collapse .row.is-open .row-collapse-inner > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 240ms ease 30ms, transform 240ms cubic-bezier(.22, .61, .36, 1) 30ms;
+}
+
+/* Space only appears with the content, since it is clipped when closed. */
+.js-collapse .row-collapse-inner > * {
+    padding-top: 12px;
+}
+
+.row-link {
+    display: inline-block;
+    margin-top: 12px;
+    font: 500 10px/1 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    transition: color 140ms ease;
+}
+
+.row-prj:hover .row-link,
+.row-exp:hover .row-link,
+.row-res:hover .row-link {
+    color: var(--on-ink-accent);
 }

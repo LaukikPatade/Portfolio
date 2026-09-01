@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Laukik Patade — Systems, data, engineering.</title>
-    <meta name="description" content="Laukik Patade — MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval.">
+    <title>Laukik Patade – Systems, data, engineering.</title>
+    <meta name="description" content="Laukik Patade – MS Computer Science at UMass Amherst. Software engineer intern at Arsenal AI and graduate research assistant at the Center for Intelligent Information Retrieval.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -41,8 +41,8 @@
             <span class="nav-name">Laukik Patade</span>
             <nav class="nav-links" aria-label="Sections">
                 <a href="#l-exp">Experience</a>
-                <a href="#l-prj">Projects</a>
                 <a href="#l-res">Research</a>
+                <a href="#l-prj">Projects</a>
                 <a href="#l-edu">Education</a>
                 <a href="#l-con">Contact</a>
             </nav>
@@ -59,7 +59,7 @@
                         <img src="assets/portrait.jpg" alt="Laukik Patade" width="2000" height="1500">
                     </div>
                     <figcaption class="plate-caption">
-                        <span>Fig. 01 — Amherst, MA</span>
+                        <span>Fig. 01 · Amherst, MA</span>
                         <span>2026</span>
                     </figcaption>
                 </figure>
@@ -78,115 +78,162 @@
             <h2 class="section-label">01 / Experience</h2>
 
             <article class="row row-exp">
-                <span class="row-meta">Jun 2026 — Present</span>
+                <span class="row-meta">Jun 2026 – Present</span>
                 <div class="row-head">
-                    <h3 class="row-title">Software Engineer Intern</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c1">Software Engineer Intern</button></h3>
                     <p class="row-org">Arsenal AI · Remote</p>
                 </div>
-                <div class="row-points">
-                    <p>Shipped a Pennsylvania probate estate-management platform end to end — FastAPI, React/TypeScript, PostgreSQL/pgvector, Celery, AWS.</p>
-                    <p>Built an LLM ingestion pipeline on Textract and Bedrock that reads 21 legal document types into a structured ledger, with per-field confidence and human review.</p>
-                    <p>Hardened 31 gated routes with optimistic locking, idempotent replay, KMS-encrypted storage, and server-side authorization.</p>
-                    <p>Added a RAG assistant and an MCP server exposing 32 endpoints to AI agents, behind a 3.8K-case CI suite.</p>
+                <div class="row-collapse" id="c1">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Built the platform a client startup uses to manage Pennsylvania probate cases end to end, turning 21 types of legal documents into a structured estate ledger of names, dates, and amounts. The system uses confidence thresholds and human approval before writing anything to the record, leaving uncertain fields blank rather than guessing. I also designed concurrent case updates so multiple users can work on the same estate without overwriting each other, and built a document grounded assistant that answers questions exclusively from that estate's source documents.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
             <article class="row row-exp">
-                <span class="row-meta">Sep 2024 — Jun 2025</span>
+                <span class="row-meta">Sep 2024 – Jun 2025</span>
                 <div class="row-head">
-                    <h3 class="row-title">Software Engineer</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c2">Software Engineer</button></h3>
                     <p class="row-org">NCAIR, Indian Institute of Technology Bombay · Mumbai</p>
                 </div>
-                <div class="row-points">
-                    <p>Event-driven telemetry system ingesting multi-sensor IoT streams at sustained sub-200ms latency.</p>
-                    <p>Geospatial ML pipelines over 1M+ datapoints: mineral detection accuracy up 17%, query latency down 30%.</p>
-                    <p>Real-time multi-camera vision pipeline matching identities with visual embeddings and FAISS — throughput up 25%.</p>
+                <div class="row-collapse" id="c2">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Worked on software and data systems for mineral exploration and lab automation. I built a machine learning pipeline that processed more than a million geospatial measurements to identify potential mineral deposits, improving detection accuracy by 17%. I also rebuilt the way large raster and LiDAR datasets were processed and indexed, reducing query times by 30%.</p>
+                        <p>For the lab's sensor network, I built a fault tolerant service that continuously ingested readings from multiple devices and persisted them as they arrived, maintaining sub-200 ms latency even when individual sensors dropped out. Separately, I built a computer vision system that tracked people across multiple cameras and synchronized their movements with a digital twin of the lab, improving identity matching throughput by 25%.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
             <article class="row row-exp">
-                <span class="row-meta">Jan 2024 — Jun 2024</span>
+                <span class="row-meta">Jan 2024 – Jun 2024</span>
                 <div class="row-head">
-                    <h3 class="row-title">Technology Analyst Intern</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c3">Technology Analyst Intern</button></h3>
                     <p class="row-org">JPMorgan Chase · Mumbai</p>
                 </div>
-                <div class="row-points">
-                    <p>Automated ETL in Python and Alteryx over 100K+ financial records weekly, cutting reporting effort 30%.</p>
-                    <p>Standardized credit and market risk metrics across global risk teams.</p>
-                    <p>Built a risk dashboard for near real-time fixed income and equity exposure.</p>
+                <div class="row-collapse" id="c3">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Built the data and automation systems behind weekly credit and market risk reporting, processing more than 100,000 records per week while reducing manual reporting effort by 30%. I standardized risk calculations across teams and offices and built a near real time dashboard for monitoring fixed income and equity exposure. I also automated employee provisioning across JIRA, Bitbucket, and Confluence by building services that connected the three systems, with the resulting workflows deployed to production alongside risk teams across multiple offices.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
             <article class="row row-exp">
-                <span class="row-meta">Sep 2022 — Dec 2022</span>
+                <span class="row-meta">Sep 2022 – Dec 2022</span>
                 <div class="row-head">
-                    <h3 class="row-title">Software Engineer Intern</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c4">Software Engineer Intern</button></h3>
                     <p class="row-org">GlobalShala Pvt Ltd · Remote</p>
                 </div>
-                <div class="row-points">
-                    <p>React/TypeScript features and Node REST APIs with Redis caching — engagement up 20% across 5K+ daily users, response times down 20%.</p>
+                <div class="row-collapse" id="c4">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Built backend services and product features for an education platform serving 5,000 daily users. I introduced caching for frequently accessed data, reducing response times by 20% and contributing to a 20% increase in user engagement.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
-        </section>
-
-        <!-- ===== Projects ===== -->
-        <section id="l-prj" class="band section">
-            <h2 class="section-label">02 / Projects</h2>
-
-            <a class="row row-prj" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener">
-                <span class="row-meta">2025</span>
-                <div class="row-head">
-                    <h3 class="row-title row-title-lg">DistributedKVStore</h3>
-                    <p class="row-blurb">Dynamo-inspired store with consistent hashing, virtual nodes, and quorum replication (RF=2, ONE/QUORUM/ALL). Log-structured engine over concurrent TCP RPC, tunable per request, correct under simulated node failure.</p>
-                </div>
-                <div class="chips">
-                    <span>Java</span><span>Consistent Hashing</span><span>Concurrency</span>
-                </div>
-            </a>
-
-            <a class="row row-prj" href="https://github.com/kernelism/ama.ai" target="_blank" rel="noopener">
-                <span class="row-meta">2026</span>
-                <div class="row-head">
-                    <h3 class="row-title row-title-lg">ama.ai</h3>
-                    <p class="row-blurb">Retrieval-augmented document Q&amp;A in React and FastAPI. FAISS over sentence-transformer embeddings returns grounded, source-cited answers; a layout-aware parser structures dense documents.</p>
-                </div>
-                <div class="chips">
-                    <span>React</span><span>FastAPI</span><span>FAISS</span>
-                </div>
-            </a>
         </section>
 
         <!-- ===== Research ===== -->
         <section id="l-res" class="band section">
-            <h2 class="section-label">03 / Research</h2>
+            <h2 class="section-label">02 / Research</h2>
 
             <article class="row row-exp">
-                <span class="row-meta">Apr 2026 — Present</span>
+                <span class="row-meta">Apr 2026 – Present</span>
                 <div class="row-head">
-                    <h3 class="row-title">Graduate Research Assistant</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c5">Graduate Research Assistant</button></h3>
                     <p class="row-org">Center for Intelligent Information Retrieval, UMass Amherst · Amherst, MA</p>
                 </div>
-                <div class="row-points">
-                    <p>Trained a generative sparse retriever — Mixture-of-Softmaxes head over Llama-3.2-1B, 4× A100 on Slurm — against BM25 and dense dual-encoder baselines.</p>
-                    <p>A bidirectional alignment objective raised nDCG@10 2.6× (0.19 → 0.52) over the base generator.</p>
+                <div class="row-collapse" id="c5">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Search engines either match the words you typed or compare dense vectors nobody can read. I am training a model that instead generates the words a document should be found by, so a result can be explained. A training step that teaches queries and documents to describe each other more than doubled retrieval quality, from 0.19 to 0.52.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
             <article class="row row-res">
                 <span class="row-meta row-kind">Preprint · 2026</span>
-                <h3 class="row-title">From Emotion Classification to Emotional Reasoning: Enhancing Emotional Intelligence in LLMs</h3>
-                <div class="row-points">
-                    <p>Sreedar, A., Pillay, R., Patade, L.</p>
-                    <span class="row-venue">arXiv</span>
-                </div>
-            </article>
+                <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c8">From Emotion Classification to Emotional Reasoning: Enhancing Emotional Intelligence in Large Language Models</button></h3>
+                <div class="row-collapse" id="c8">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Sreedar, A., Pillay, R., Patade, L.</p>
+                        <p>Small open models can label an emotion but not reason about one. We generated therapy-style conversations, turned them into questions with worked explanations, and fine-tuned on those. Mistral 7B roughly doubled its score on both halves of the EmoBench benchmark, with no change to the model itself.</p>
+                        <p><span class="row-venue"><a href="https://arxiv.org/abs/2601.01407" target="_blank" rel="noopener">arXiv:2601.01407</a></span></p>
+                        </div>
+                    </div>
+                </div></article>
 
             <article class="row row-res">
                 <span class="row-meta row-kind">Preprint · 2026</span>
-                <h3 class="row-title">Optimizing Path Planning using Deep Reinforcement Learning for UGVs in Precision Agriculture</h3>
-                <div class="row-points">
-                    <p>Patade, L., Rane, R., Pillai, S.</p>
-                    <span class="row-venue">arXiv</span>
+                <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c9">Optimizing Path Planning using Deep Reinforcement Learning for UGVs in Precision Agriculture</button></h3>
+                <div class="row-collapse" id="c9">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>Patade, L., Rane, R., Pillai, S.</p>
+                        <p>Classic route planners assume a field holds still. This trains a ground robot to drive through one that does not, steering continuously instead of picking from a grid of fixed moves. In 3D simulation it reached its goal 95% of the time while avoiding moving obstacles and the crop.</p>
+                        <p><span class="row-venue"><a href="https://arxiv.org/abs/2601.04668" target="_blank" rel="noopener">arXiv:2601.04668</a></span></p>
+                        </div>
+                    </div>
+                </div></article>
+        </section>
+
+        <!-- ===== Projects ===== -->
+        <section id="l-prj" class="band section">
+            <h2 class="section-label">03 / Projects</h2>
+
+            <article class="row row-prj">
+                <span class="row-meta">2026</span>
+                <div class="row-head">
+                    <h3 class="row-title row-title-lg"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c10">Elevate</button></h3>
+                    <div class="row-collapse" id="c10">
+                        <div class="row-collapse-inner">
+                            <p class="row-blurb">AI agents can use modern SaaS tools, but not the ageing internal web apps most companies actually run on, because no vendor will ever build them a way in. Elevate learns how to drive one of those apps by watching it once, then repeats the task reliably at almost no cost, and repairs itself when the page changes underneath it.</p>
+                            <a class="row-link" href="https://github.com/LaukikPatade/Elevate" target="_blank" rel="noopener">View code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="chips">
+                    <span>TypeScript</span><span>MCP</span><span>Playwright</span>
+                </div>
+            </article>
+
+            <article class="row row-prj">
+                <span class="row-meta">2026</span>
+                <div class="row-head">
+                    <h3 class="row-title row-title-lg"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c11">ama.ai</button></h3>
+                    <div class="row-collapse" id="c11">
+                        <div class="row-collapse-inner">
+                            <p class="row-blurb">Ask a question of a pile of documents and get an answer that cites the exact passage it came from, so nothing has to be taken on trust. It handles the dense layouts, tables and forms that usually defeat this kind of search.</p>
+                            <a class="row-link" href="https://github.com/kernelism/ama.ai" target="_blank" rel="noopener">View code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="chips">
+                    <span>React</span><span>FastAPI</span><span>FAISS</span>
+                </div>
+            </article>
+
+            <article class="row row-prj">
+                <span class="row-meta">2025</span>
+                <div class="row-head">
+                    <h3 class="row-title row-title-lg"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c12">DistributedKVStore</button></h3>
+                    <div class="row-collapse" id="c12">
+                        <div class="row-collapse-inner">
+                            <p class="row-blurb">A database spread across several machines, built to study what happens when one of them dies. Every value is kept on two machines, and each request chooses for itself whether it wants the fastest answer or the most certain one. It stays correct through simulated failures.</p>
+                            <a class="row-link" href="https://github.com/LaukikPatade/DistributedKVStore" target="_blank" rel="noopener">View code</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="chips">
+                    <span>Java</span><span>Consistent Hashing</span><span>Concurrency</span>
                 </div>
             </article>
         </section>
@@ -196,26 +243,34 @@
             <h2 class="section-label">04 / Education</h2>
 
             <article class="row row-exp">
-                <span class="row-meta">Sep 2025 — May 2027</span>
+                <span class="row-meta">Sep 2025 – May 2027</span>
                 <div class="row-head">
-                    <h3 class="row-title">MS in Computer Science</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c6">MS in Computer Science</button></h3>
                     <p class="row-org">University of Massachusetts Amherst</p>
                 </div>
-                <div class="row-points">
-                    <p>GPA 3.71</p>
-                    <p>Distributed Systems · Advanced NLP · Information Retrieval · Statistical Computing</p>
+                <div class="row-collapse" id="c6">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>GPA 3.71</p>
+                        <p>Distributed Systems · Advanced NLP · Information Retrieval · Statistical Computing</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
             <article class="row row-exp">
-                <span class="row-meta">Aug 2020 — Jul 2024</span>
+                <span class="row-meta">Aug 2020 – Jul 2024</span>
                 <div class="row-head">
-                    <h3 class="row-title">Bachelor in Electrical and Computer Engineering</h3>
+                                        <h3 class="row-title"><button class="row-toggle" type="button" aria-expanded="false" aria-controls="c7">Bachelor in Electrical and Computer Engineering</button></h3>
                     <p class="row-org">University of Mumbai</p>
                 </div>
-                <div class="row-points">
-                    <p>GPA 3.67</p>
-                    <p>Data Structures &amp; Algorithms · Operating Systems · OOP · Database Systems</p>
+                <div class="row-collapse" id="c7">
+                    <div class="row-collapse-inner">
+                        <div class="row-points">
+                        <p>GPA 3.67</p>
+                        <p>Data Structures &amp; Algorithms · Operating Systems · OOP · Database Systems</p>
+                        </div>
+                    </div>
                 </div>
             </article>
         </section>
