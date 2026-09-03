@@ -217,29 +217,85 @@
 })();
 
 // ===== Collapsible rows ====================================================
-// Rows collapse to their header and open to reveal the description. The CSS
-// default is open, and collapsing only switches on here, so a visitor without
-// JS gets the whole page rather than a set of headers that will not open.
+// Rows open on hover where a real pointer exists, and on click or keyboard
+// focus everywhere. Heights are set here in pixels rather than in CSS: this
+// engine will interpolate neither grid-template-rows 0fr to 1fr nor
+// height 0 to auto, and a declared transition on either leaves the row pinned
+// shut. Collapsing only switches on here, so without JS the page is fully open.
 
 (function collapsibles() {
-    const toggles = document.querySelectorAll('.row .row-toggle');
-    if (!toggles.length) return;
+    const rows = Array.from(document.querySelectorAll('.row')).filter(
+        r => r.querySelector('.row-toggle') && r.querySelector('.row-collapse'));
+    if (!rows.length) return;
 
     document.documentElement.classList.add('js-collapse');
 
-    document.addEventListener('click', (e) => {
-        // Links inside a row do their own thing.
-        if (e.target.closest('a')) return;
-        // Clicking the revealed text should not close the row underneath you.
-        if (e.target.closest('.row-collapse')) return;
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const row = e.target.closest('.row');
-        if (!row) return;
+    function open(row) {
+        const box = row.querySelector('.row-collapse');
         const toggle = row.querySelector('.row-toggle');
-        if (!toggle) return;
+        row.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        box.style.height = still ? 'auto' : box.scrollHeight + 'px';
+    }
 
-        const open = row.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    function close(row) {
+        const box = row.querySelector('.row-collapse');
+        const toggle = row.querySelector('.row-toggle');
+        // From auto there is nothing to animate from, so pin the current height
+        // and force a reflow before collapsing.
+        if (box.style.height === 'auto') {
+            box.style.height = box.scrollHeight + 'px';
+            void box.offsetHeight;
+        }
+        row.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        box.style.height = '0px';
+    }
+
+    rows.forEach(row => {
+        const box = row.querySelector('.row-collapse');
+
+        // Once open, hand back to auto so the row reflows with the viewport.
+        box.addEventListener('transitionend', (e) => {
+            if (e.propertyName === 'height' && row.classList.contains('is-open')) {
+                box.style.height = 'auto';
+            }
+        });
+
+        if (canHover) {
+            row.addEventListener('mouseenter', () => {
+                if (!row.classList.contains('is-pinned')) open(row);
+            });
+            row.addEventListener('mouseleave', () => {
+                if (!row.classList.contains('is-pinned')) close(row);
+            });
+        }
+
+        // Keyboard: opening on focus keeps tabbing through the page coherent.
+        row.addEventListener('focusin', () => open(row));
+        row.addEventListener('focusout', () => {
+            if (!row.contains(document.activeElement) && !row.classList.contains('is-pinned')) close(row);
+        });
+    });
+
+    // Click pins a row open, so it survives the pointer leaving. On a touch
+    // device, where there is no hover, this is the only way in.
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        if (e.target.closest('.row-collapse')) return;
+        const row = e.target.closest('.row');
+        if (!row || !rows.includes(row)) return;
+
+        if (row.classList.contains('is-pinned')) {
+            row.classList.remove('is-pinned');
+            close(row);
+        } else {
+            row.classList.add('is-pinned');
+            open(row);
+        }
     });
 })();
 

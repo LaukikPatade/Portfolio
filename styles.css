@@ -42,6 +42,11 @@
     /* Layout */
     --pad-x: clamp(24px, 5vw, 72px);
 
+    /* Lets height animate to and from auto. Without it the only CSS-only
+       option is grid-template-rows 0fr to 1fr, which this engine refuses to
+       interpolate. */
+    interpolate-size: allow-keywords;
+
     /* Type stacks */
     --serif: 'Instrument Serif', Georgia, serif;
     --sans: Archivo, system-ui, sans-serif;
@@ -854,9 +859,7 @@ img {
    script.js adds .js-collapse to switch collapsing on. */
 
 .row-toggle {
-    display: flex;
-    align-items: center;
-    gap: .6em;
+    display: block;
     width: 100%;
     margin: 0;
     padding: 0;
@@ -874,62 +877,39 @@ img {
     outline-offset: 4px;
 }
 
-/* Chevron drawn from borders rather than a glyph, so it inherits the row's
-   colour on hover and rotates instead of swapping characters. */
-.row-toggle::after {
-    content: '';
-    flex: none;
-    width: .3em;
-    height: .3em;
-    margin-left: auto;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    opacity: .4;
-    transform: rotate(45deg);
-    transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
-}
-
 .row-toggle[aria-expanded="true"]::after {
     transform: rotate(-135deg);
 }
 
-/* 0fr to 1fr animates the height without needing a fixed pixel value. */
+/* Rows open on hover where there is a real pointer, and on click or keyboard
+   focus everywhere. script.js sets an explicit pixel height and transitions
+   that: neither grid-template-rows 0fr to 1fr nor height 0 to auto will
+   interpolate in this engine, both leaving the row pinned shut. */
 .row-collapse {
-    display: grid;
-    grid-template-rows: 1fr;
+    overflow: hidden;
 }
 
 .row-collapse-inner {
     min-height: 0;
-    overflow: hidden;
 }
 
-/* No transition on grid-template-rows. Chrome 152 will not interpolate
-   0fr to 1fr here: with a transition declared the track stays pinned at 0px
-   and the row never opens. The height therefore snaps, and the content fades
-   in to soften it. */
 .js-collapse .row-collapse {
-    grid-template-rows: 0fr;
-}
-
-.js-collapse .row.is-open .row-collapse {
-    grid-template-rows: 1fr;
-}
-
-.js-collapse .row-collapse-inner > * {
-    opacity: 0;
-    transform: translateY(-4px);
-}
-
-.js-collapse .row.is-open .row-collapse-inner > * {
-    opacity: 1;
-    transform: none;
-    transition: opacity 240ms ease 30ms, transform 240ms cubic-bezier(.22, .61, .36, 1) 30ms;
+    height: 0;
+    transition: height 620ms cubic-bezier(.25, .8, .3, 1);
 }
 
 /* Space only appears with the content, since it is clipped when closed. */
 .js-collapse .row-collapse-inner > * {
     padding-top: 12px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 420ms ease, transform 420ms cubic-bezier(.25, .8, .3, 1);
+}
+
+.js-collapse .row.is-open .row-collapse-inner > * {
+    opacity: 1;
+    transform: none;
+    transition-delay: 140ms;
 }
 
 .row-link {
