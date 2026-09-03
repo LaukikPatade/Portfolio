@@ -893,9 +893,17 @@ img {
     min-height: 0;
 }
 
+/* Each direction gets its own curve. is-open is present while opening and
+   absent while closing, so the base timing here is the closing one: an
+   ease-in-out, because the opening ease-out run backwards dumps most of the
+   height in the first quarter of the time and reads as a snap. */
 .js-collapse .row-collapse {
     height: 0;
-    transition: height 620ms cubic-bezier(.25, .8, .3, 1);
+    transition: height 620ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.js-collapse .row.is-open .row-collapse {
+    transition-timing-function: cubic-bezier(.25, .8, .3, 1);
 }
 
 /* Space only appears with the content, since it is clipped when closed. */

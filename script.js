@@ -231,25 +231,33 @@
     document.documentElement.classList.add('js-collapse');
 
     const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Dwell time before a hover opens anything. Without it, dragging the
+    // pointer down the page expands every row it crosses and shifts all the
+    // content below on the way.
+    const HOVER_DELAY = 350;
+
+    // The open height is always an explicit pixel value, never auto. Settling to
+    // auto after opening makes the close snap: auto is not interpolatable, and
+    // pinning a pixel height first does not help because the used value is
+    // unchanged, so the browser sees no before-change style to animate from.
+    // A ResizeObserver keeps the pinned value honest when content reflows.
+    function contentHeight(row) {
+        const inner = row.querySelector('.row-collapse-inner');
+        return inner.scrollHeight;
+    }
 
     function open(row) {
         const box = row.querySelector('.row-collapse');
         const toggle = row.querySelector('.row-toggle');
         row.classList.add('is-open');
         toggle.setAttribute('aria-expanded', 'true');
-        box.style.height = still ? 'auto' : box.scrollHeight + 'px';
+        box.style.height = contentHeight(row) + 'px';
     }
 
     function close(row) {
         const box = row.querySelector('.row-collapse');
         const toggle = row.querySelector('.row-toggle');
-        // From auto there is nothing to animate from, so pin the current height
-        // and force a reflow before collapsing.
-        if (box.style.height === 'auto') {
-            box.style.height = box.scrollHeight + 'px';
-            void box.offsetHeight;
-        }
         row.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
         box.style.height = '0px';
@@ -258,20 +266,39 @@
     rows.forEach(row => {
         const box = row.querySelector('.row-collapse');
 
-        // Once open, hand back to auto so the row reflows with the viewport.
-        box.addEventListener('transitionend', (e) => {
-            if (e.propertyName === 'height' && row.classList.contains('is-open')) {
-                box.style.height = 'auto';
-            }
-        });
+        // Keep the pinned height correct when the content reflows, without
+        // animating the correction.
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                if (!row.classList.contains('is-open')) return;
+                const target = contentHeight(row) + 'px';
+                if (box.style.height === target) return;
+                const keep = box.style.transition;
+                box.style.transition = 'none';
+                box.style.height = target;
+                void box.offsetHeight;
+                box.style.transition = keep;
+            }).observe(row.querySelector('.row-collapse-inner'));
+        }
 
         if (canHover) {
+            let dwell = null;
+
             row.addEventListener('mouseenter', () => {
-                if (!row.classList.contains('is-pinned')) open(row);
+                if (row.classList.contains('is-pinned')) return;
+                clearTimeout(dwell);
+                dwell = setTimeout(() => open(row), HOVER_DELAY);
             });
+
             row.addEventListener('mouseleave', () => {
+                // Leaving before the dwell elapses cancels the pending open,
+                // so a row the pointer merely passed over never expands.
+                clearTimeout(dwell);
                 if (!row.classList.contains('is-pinned')) close(row);
             });
+
+            // A click should not wait out the dwell.
+            row.addEventListener('mousedown', () => clearTimeout(dwell));
         }
 
         // Keyboard: opening on focus keeps tabbing through the page coherent.
